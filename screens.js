@@ -51,9 +51,38 @@
   function delivered() { return ship1.classList.contains('is-done'); }
   function status(s) { return !s.first ? 'Booked' : delivered() ? 'Delivered' : 'In transit'; }
 
+  // All / Quotes / Returns switch with a sliding pill, plus one action button per tab
+  var seg = 'all', quotes = [], names = ['all', 'quotes', 'returns'];
+  var bar = el('div', 'seg', null, el('i', ''));
+  ['All shipments', 'Quotes', 'Returns'].forEach(function (text, i) {
+    var b = el('button', '', text); b.type = 'button';
+    b.onclick = function () { setSeg(names[i]); };
+    bar.appendChild(b);
+  });
+  var action = el('button', 'sact'); action.type = 'button';
+  action.onclick = function () { if (seg === 'quotes') window.ODSheet.quote(); else if (seg === 'returns') window.ODSheet.returns(); else openSend(); };
+  list.parentNode.insertBefore(bar, list);
+  function setSeg(name) {
+    seg = name;
+    bar.style.setProperty('--i', names.indexOf(name));
+    [].forEach.call(bar.querySelectorAll('button'), function (b, i) { b.classList.toggle('on', names[i] === name); b.setAttribute('aria-pressed', names[i] === name); });
+    action.textContent = name === 'quotes' ? '+ New quote' : name === 'returns' ? '+ New return' : '+ Send a package';
+    renderList();
+  }
+
   function renderList() {
     list.textContent = '';
-    shipments.forEach(function (s, i) {
+    list.appendChild(action);
+    var rows = seg === 'quotes' ? quotes : shipments.filter(function (s) { return seg === 'all' || s.isReturn; });
+    if (!rows.length) list.appendChild(el('p', 'sempty', seg === 'quotes' ? 'No quotes yet.' : 'No returns yet.'));
+    if (seg === 'quotes') {
+      rows.forEach(function (q) {
+        var book = el('button', 'sact', 'Book this'); book.type = 'button'; book.onclick = openSend;
+        list.appendChild(el('article', 'scard', null, el('b', '', q.price), el('p', '', q.from + ' \u2192 ' + q.to), el('small', '', q.info), book));
+      });
+      return;
+    }
+    rows.forEach(function (s, i) {
       var card = el('button', 'scard item', null,
         el('span', 'rowtop', null, el('span', '', null, el('small', '', 'CTN'), el('b', '', s.ref)), el('span', 'chip', status(s))),
         el('span', 'ends', null, el('span', '', s.from), el('span', 'arrow', '\u2192'), el('span', '', s.to)),
@@ -111,22 +140,24 @@
 
   function showList() {
     openRef = null; renderList();
-    detail.hidden = true; list.hidden = title.hidden = false; screen.scrollTop = 0;
+    detail.hidden = true; list.hidden = title.hidden = bar.hidden = false; screen.scrollTop = 0;
   }
   function openDetail(ref) {
     var s = shipments.filter(function (o) { return o.ref === ref; })[0];
     if (!s) return;
     openRef = ref; renderDetail(s);
-    detail.hidden = false; list.hidden = title.hidden = true; screen.scrollTop = 0;
+    detail.hidden = false; list.hidden = title.hidden = bar.hidden = true; screen.scrollTop = 0;
   }
-  tabs[1].addEventListener('click', showList);
+  tabs[1].addEventListener('click', function () { setSeg('all'); showList(); });
   new MutationObserver(function () {
     if (openRef) openDetail(openRef); else renderList();
   }).observe(ship1, { attributes: true, attributeFilter: ['class'] });
-  renderList();
+  setSeg('all');
 
   // used by the booking flow
   window.ODShipments = {
+    tab: function (name) { tabs[1].click(); setSeg(name); },
+    addQuote: function (q) { quotes.unshift(q); setSeg('quotes'); },
     all: function () { return shipments; },
     add: function (s) { shipments.unshift(s); renderList(); },
     open: openDetail,

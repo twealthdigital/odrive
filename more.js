@@ -23,8 +23,8 @@
     b.addEventListener('click', function () {
       if (i === 0) { track(); return; }
       if (name === 'Pickup') { openSend(); return; }
-      if (name === 'Quote') { window.ODSheet.quote(); return; }
-      if (name === 'Returns') { window.ODSheet.returns(); return; }
+      if (name === 'Quote') { window.ODShipments.tab('quotes'); return; }
+      if (name === 'Returns') { window.ODShipments.tab('returns'); return; }
       label.textContent = 'Soon'; clearTimeout(t);
       t = setTimeout(function () { label.textContent = name; }, 1800);
     });

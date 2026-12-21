@@ -18,7 +18,9 @@
       var f = e.target.elements;
       // sample rates: change these to the real prices
       var price = Math.round((4900 + 300 * f.w.value) * f.s.value);
-      box.querySelector('p').textContent = 'Estimated price: \u20a6' + price.toLocaleString() + ' (sample rate)';
+      window.ODShipments.addQuote({ from: f.a.value, to: f.b.value, price: '\u20a6' + price.toLocaleString(),
+        info: f.w.value + ' kg \u00b7 ' + f.s.options[f.s.selectedIndex].text + ' \u00b7 sample rate' });
+      box.close();
     };
   }
   function returns() {
@@ -34,7 +36,7 @@
       window.ODShipments.add({ ref: ref, from: s.to, to: s.from, pickup: from, drop: to, isReturn: true, kind: 'Return', weight: s.weight || 12, speed: 'Standard', note: 'Return of ' + s.ref,
         time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) });
       box.close();
-      document.querySelector('.tabs button[aria-label="Shipments"]').click();
+      window.ODShipments.tab('returns');
       window.ODShipments.open(ref);
     };
   }
