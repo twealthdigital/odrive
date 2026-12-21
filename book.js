@@ -1,7 +1,7 @@
 // Send a package: pickup, drop-off, summary, package, success
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var screen = $('bookScreen'), form = $('bForm'), pack = $('bPack'), data = {}, editing, busy = false;
+  var screen = $('bookScreen'), form = $('bForm'), pack = $('bPack'), data = {}, editing, busy = false, lastRef;
   var tabs = document.querySelectorAll('.tabs button');
   var all = function (s) { return [].slice.call(screen.querySelectorAll(s)); };
 
@@ -61,7 +61,17 @@
     e.preventDefault();
     if (busy || !valid(pack)) return;
     load($('bSend'), function () {
-      $('bRef').textContent = 'OD-' + Math.floor(100000 + Math.random() * 900000);
+      var d = new FormData(pack);
+      lastRef = 'OD-' + Math.floor(100000 + Math.random() * 900000);
+      // the card shows the last two parts of each address, e.g. "Ikeja, Lagos"
+      var short = function (a) { return a.split(',').map(function (p) { return p.trim(); }).filter(Boolean).slice(-2).join(', ') || a; };
+      window.ODShipments.add({
+        ref: lastRef, from: short(data.pickup.addr), to: short(data.drop.addr),
+        pickup: data.pickup, drop: data.drop,
+        kind: d.get('kind'), weight: d.get('weight'), speed: d.get('speed'), note: d.get('note').trim(),
+        time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+      });
+      $('bRef').textContent = lastRef;
       view($('bDone'));
     });
   });
@@ -72,6 +82,6 @@
     else if ($('bStops').hidden) view($('bStops'));
     else tabs[0].click();
   });
-  $('bView').addEventListener('click', function () { reset(); tabs[1].click(); });
+  $('bView').addEventListener('click', function () { reset(); tabs[1].click(); window.ODShipments.open(lastRef); });
   view($('bStops'));
 })();

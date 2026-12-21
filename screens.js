@@ -26,16 +26,107 @@
   tabs[0].addEventListener('click', function () { setTab('home'); });
   tabs[1].addEventListener('click', function () { setTab('ships'); });
 
-  // keep the shipment details in step with the delivery banner
+  // shipments: a stack of cards, newest first; tap one for the full details
   var ship1 = document.getElementById('ship1');
-  new MutationObserver(function () {
-    var done = ship1.classList.contains('is-done');
-    document.getElementById('sChip').textContent = done ? 'Delivered' : 'In transit';
-    document.getElementById('sLeft').textContent = done ? 'Arrived' : '2h 20m';
-    if (done) document.querySelector('#sTl li:last-child small').textContent = 'Ibadan · ' + document.getElementById('doneAt').textContent;
-    [].slice.call(document.querySelectorAll('#sTl li')).forEach(function (li) {
-      li.classList.toggle('d', done || li.classList.contains('d'));
-      if (done) li.classList.remove('c');
+  var list = document.getElementById('sList'), detail = document.getElementById('sDetail'), screen = document.getElementById('shipScreen');
+  var title = screen.querySelector('.stitle'), openRef = null;
+  var shipments = [{
+    ref: '98258746952515', from: 'Ikeja, Lagos', to: 'Bodija, Ibadan', first: true
+  }];
+
+  // text goes in through textContent, so whatever was typed stays plain text
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    [].slice.call(arguments, 3).forEach(function (c) { n.appendChild(c); });
+    return n;
+  }
+  function pair(label, value, sub) {
+    var n = el('div', '', null, el('small', '', label), el('b', '', value));
+    if (sub) n.appendChild(el('em', '', sub));
+    return n;
+  }
+  function delivered() { return ship1.classList.contains('is-done'); }
+  function status(s) { return !s.first ? 'Booked' : delivered() ? 'Delivered' : 'In transit'; }
+
+  function renderList() {
+    list.textContent = '';
+    shipments.forEach(function (s, i) {
+      var card = el('button', 'scard item', null,
+        el('span', 'rowtop', null, el('span', '', null, el('small', '', 'CTN'), el('b', '', s.ref)), el('span', 'chip', status(s))),
+        el('span', 'ends', null, el('span', '', s.from), el('span', 'arrow', '\u2192'), el('span', '', s.to)),
+        el('small', '', s.first ? (delivered() ? 'Arrived' : 'Arrives today, 4:07 PM') : s.kind + ' \u00b7 ' + s.weight + ' kg \u00b7 ' + s.speed + ' \u00b7 ' + s.time));
+      card.type = 'button';
+      card.style.animationDelay = Math.min(i, 5) * 0.05 + 's';
+      card.addEventListener('click', function () { openDetail(s.ref); });
+      list.appendChild(card);
     });
+  }
+
+  function renderDetail(s) {
+    var done = s.first && delivered(), steps, rows;
+    var back = el('button', 'sback', '\u2190 All shipments');
+    back.type = 'button';
+    back.addEventListener('click', showList);
+    var summary = el('article', 'scard dark', null,
+      el('div', 'rowtop', null, pair('CTN', s.ref), el('span', 'chip', status(s))),
+      el('div', 'route', null, pair('From', s.from), el('span', 'arrow', '\u2192'), pair('To', s.to)),
+      el('div', 'eta2', null,
+        s.first ? pair('Arrival', 'Today, 4:07 PM') : pair('Booked', s.time),
+        s.first ? pair('Time left', done ? 'Arrived' : '2h 20m') : pair('Speed', s.speed)));
+    if (s.first) {
+      steps = [['Picked up', 'Lagos \u00b7 8:15 AM'], ['Left the Lagos hub', '9:40 AM'], ['Reached Sagamu', '12:05 PM'], ['Out for delivery', 'Ibadan \u00b7 3:20 PM'],
+        ['Delivered', done ? 'Ibadan \u00b7 ' + document.getElementById('doneAt').textContent : 'Est. 4:07 PM']];
+      rows = [['Vehicle', 'ODrive truck'], ['Package', '1 box \u00b7 12 kg'], ['Service', 'Standard'], ['Receiver', 'Fortune'], ['Payment', 'Paid \u00b7 \u20a68,500'], ['Delivery code', '4821']];
+    } else {
+      steps = [['Booked', s.time], ['Picked up', 'Waiting for pickup'], ['Out for delivery', ''], ['Delivered', '']];
+      rows = [['Pickup address', s.pickup.addr], ['Drop-off address', s.drop.addr], ['Package', s.kind], ['Weight', s.weight + ' kg'], ['Service', s.speed], ['Note for driver', s.note || 'None']];
+    }
+    var at = done ? steps.length : s.first ? 2 : 0;
+    var tl = el('ol', 'tl');
+    steps.forEach(function (t, i) {
+      tl.appendChild(el('li', i < at || (!s.first && i === 0) ? 'd' : i === at ? 'c' : '', null, el('b', '', t[0]), el('small', '', t[1])));
+    });
+    var info = el('article', 'scard', null, el('h3', '', 'Delivery details'));
+    if (s.first) {
+      var img = el('img', 'avatar'); img.src = 'tunde.webp'; img.alt = 'Tunde Bello';
+      info.appendChild(el('div', 'drv', null, img, el('div', '', null, el('b', '', 'Tunde Bello'), el('small', '', 'Your driver'))));
+    }
+    var kv = el('dl', 'kv');
+    rows.forEach(function (r) { kv.appendChild(el('div', '', null, el('dt', '', r[0]), el('dd', '', r[1]))); });
+    info.appendChild(kv);
+    detail.textContent = '';
+    [back, summary, el('article', 'scard', null, el('h3', '', 'Delivery progress'), tl)].forEach(function (n) { detail.appendChild(n); });
+    if (!s.first) {
+      var people = el('dl', 'kv');
+      [['Sender', s.pickup], ['Receiver', s.drop]].forEach(function (p) {
+        people.appendChild(el('div', '', null, el('dt', '', p[0]), el('dd', '', p[1].name), el('dd', '', p[1].phone)));
+      });
+      detail.appendChild(el('article', 'scard', null, el('h3', '', 'Contacts'), people));
+    }
+    detail.appendChild(info);
+  }
+
+  function showList() {
+    openRef = null; renderList();
+    detail.hidden = true; list.hidden = title.hidden = false; screen.scrollTop = 0;
+  }
+  function openDetail(ref) {
+    var s = shipments.filter(function (o) { return o.ref === ref; })[0];
+    if (!s) return;
+    openRef = ref; renderDetail(s);
+    detail.hidden = false; list.hidden = title.hidden = true; screen.scrollTop = 0;
+  }
+  tabs[1].addEventListener('click', showList);
+  new MutationObserver(function () {
+    if (openRef) openDetail(openRef); else renderList();
   }).observe(ship1, { attributes: true, attributeFilter: ['class'] });
+  renderList();
+
+  // used by the booking flow
+  window.ODShipments = {
+    add: function (s) { shipments.unshift(s); renderList(); },
+    open: openDetail
+  };
 })();

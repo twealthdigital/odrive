@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="banner.css?v=8">
 <link rel="stylesheet" href="ships.css?v=6">
 <link rel="stylesheet" href="more.css?v=4">
-<link rel="stylesheet" href="screens.css?v=9">
+<link rel="stylesheet" href="screens.css?v=10">
 <link rel="stylesheet" href="book.css?v=3">
 </head>
 <body>
@@ -153,35 +153,10 @@
     </section>
 
   </div>
-  <section class="screen" id="shipScreen" aria-label="Shipment details">
-    <h2 class="stitle">Shipment details</h2>
-    <article class="scard dark">
-      <div class="rowtop"><div><small>CTN</small><b>98258746952515</b></div><span class="chip" id="sChip">In transit</span></div>
-      <div class="route"><div><small>From</small><b>Lagos</b><em>Ikeja</em></div><span class="arrow">&rarr;</span><div><small>To</small><b>Ibadan</b><em>Bodija</em></div></div>
-      <div class="eta2"><div><small>Arrival</small><b>Today, 4:07 PM</b></div><div><small>Time left</small><b id="sLeft">2h 20m</b></div></div>
-    </article>
-    <article class="scard">
-      <h3>Delivery progress</h3>
-      <ol class="tl" id="sTl">
-        <li class="d"><b>Picked up</b><small>Lagos · 8:15 AM</small></li>
-        <li class="d"><b>Left the Lagos hub</b><small>9:40 AM</small></li>
-        <li class="c"><b>Reached Sagamu</b><small>12:05 PM</small></li>
-        <li><b>Out for delivery</b><small>Ibadan · 3:20 PM</small></li>
-        <li><b>Delivered</b><small>Est. 4:07 PM</small></li>
-      </ol>
-    </article>
-    <article class="scard">
-      <h3>Delivery details</h3>
-      <div class="drv"><img class="avatar" src="tunde.webp" alt="Tunde Bello"><div><b>Tunde Bello</b><small>Your driver</small></div></div>
-      <dl class="kv">
-        <div><dt>Vehicle</dt><dd>ODrive truck</dd></div>
-        <div><dt>Package</dt><dd>1 box · 12 kg</dd></div>
-        <div><dt>Service</dt><dd>Standard</dd></div>
-        <div><dt>Receiver</dt><dd>Fortune</dd></div>
-        <div><dt>Payment</dt><dd>Paid · &#8358;8,500</dd></div>
-        <div><dt>Delivery code</dt><dd>4821</dd></div>
-      </dl>
-    </article>
+  <section class="screen" id="shipScreen" aria-label="Shipments list">
+    <h2 class="stitle">Shipments</h2>
+    <div id="sList"></div>
+    <div id="sDetail" hidden></div>
   </section>
   <section class="bscreen" id="bookScreen" aria-label="Send a package">
     <header class="bhead"><button type="button" id="bBack" aria-label="Back">&larr;</button><h2>Send a package</h2><button type="button" class="go" id="bCont" hidden>Continue</button></header>
@@ -206,7 +181,7 @@
 <script src="banner.js?v=7"></script>
 <script src="ships.js?v=7"></script>
 <script src="more.js?v=3"></script>
-<script src="screens.js?v=3"></script>
-<script src="book.js?v=3"></script>
+<script src="screens.js?v=4"></script>
+<script src="book.js?v=4"></script>
 </body>
 </html>
