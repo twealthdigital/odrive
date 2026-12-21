@@ -31,7 +31,7 @@ window.addEventListener('load', function () {
     var dt = Math.min(now - last, 50); last = now;
     var m = max(), dir = 1;
     if (mode === 'back') { x = Math.max(0, x - 1.8 * dt); dir = -1; if (x === 0) mode = 'idle'; }
-    else if (mode === 'finish') { v += 0.006 * dt; x = Math.min(m, x + v * dt); if (x >= m) { mode = 'done'; home.classList.add('go'); stopCycle(); if (cur > -1) leaveTruck(cur); } }
+    else if (mode === 'finish') { v += 0.006 * dt; x = Math.min(m, x + v * dt); if (x >= m) { mode = 'done'; home.classList.add('go'); stopCycle(); if (cur > -1) leaveTruck(cur); setTimeout(openApp, 650); } }
     var p = m > 0 ? x / m : 0;
     angle += ((0.05 + 1.7 * p * p) * dir + (mode === 'finish' ? v * 0.5 : 0)) * dt;
     tire.setAttribute('transform', 'rotate(' + angle + ')');
@@ -56,6 +56,14 @@ window.addEventListener('load', function () {
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); finish(); }
   });
 
+  var appEl = $('app');
+  function openApp() { home.classList.add('gone'); appEl.classList.add('show'); }
+  [].slice.call(document.querySelectorAll('.tabs button:not(.me)')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      [].slice.call(document.querySelectorAll('.tabs button:not(.me)')).forEach(function (o) { o.classList.toggle('on', o === b); });
+    });
+  });
+
   var cancel = null;
   function run() {
     home.classList.remove('show', 'go');
@@ -67,6 +75,5 @@ window.addEventListener('load', function () {
     if (cancel) cancel();
     cancel = play(parts, svg, function () { home.classList.add('show'); document.body.classList.add('onboard'); startCycle(); });
   }
-  $('replay').addEventListener('click', run);
   run();
 });
