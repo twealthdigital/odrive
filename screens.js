@@ -128,6 +128,15 @@
   // used by the booking flow
   window.ODShipments = {
     add: function (s) { shipments.unshift(s); renderList(); },
-    open: openDetail
+    open: openDetail,
+    // newest shipment in full, scrolled down to its progress dots
+    showLatest: function () {
+      openDetail(shipments[0].ref);
+      setTimeout(function () {
+        var card = detail.querySelector('.tl').parentNode;
+        var top = card.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop - 4;
+        screen.scrollTo({ top: top, behavior: 'smooth' });
+      }, 450);
+    }
   };
 })();
