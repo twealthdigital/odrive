@@ -7,7 +7,7 @@ const WC = { x: 311, y: 512 } // wheel centre in logo space
 const R = 85 // rim radius, links spin speed to travel speed
 const T = { textIn: 240 } // ms the flash takes, the tyre uses the same speed
 const BACK = 60 // how far it pulls back before launching
-const ZOOM = 0.85 // how much it shrinks while leaving
+const ZOOM = 0 // no zoom, it just speeds out
 
 function play(parts, svg, onDone) {
   const rect = svg.getBoundingClientRect()
@@ -49,8 +49,8 @@ function play(parts, svg, onDone) {
     const bumpOf = (q) => Math.sin(Math.PI * Math.min(q * 1.6, 1)) * (1 - q)
     const bump = bumpOf(hq)
     const late = bumpOf(clamp(hq - 0.12, 0, 1))
-    const kick = 26 * late
-    const recoil = 14 * bump - 8 * late
+    const kick = 20 * late
+    const recoil = kick + 10 * bump // tyre stays tight against the D
 
     // 4. snap back, then launch hard and zoom out
     const pb = clamp(t, rev, rev + 120)
