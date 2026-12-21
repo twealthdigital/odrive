@@ -1,18 +1,17 @@
-// Track-a-shipment box and the two action buttons under "How it works"
+// quick services strip: Track jumps to the live map, the rest show a short "Soon" note
 (function () {
-  var form = document.getElementById('trackForm'), input = document.getElementById('trackInput'), out = document.getElementById('trackOut');
-  var known = ['98258746952515', '9564875']; // the shipment shown in the banner (CTN and shipment ID)
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var id = input.value.replace(/[\s#-]/g, '');
-    if (!id) { out.textContent = 'Enter a tracking number to look it up.'; input.focus(); return; }
-    if (known.indexOf(id) > -1) {
-      out.innerHTML = '<b>In transit</b> · Lagos to Ibadan with Tunde Bello · ' + document.getElementById('eta').textContent + ' to delivery';
-    } else {
-      out.textContent = 'We could not find a shipment with that number. Check it and try again.';
-    }
-  });
-  [].slice.call(document.querySelectorAll('.acts .act')).forEach(function (b) {
-    b.addEventListener('click', function () { b.textContent = 'Opens soon'; });
+  var btns = [].slice.call(document.querySelectorAll('.more button'));
+  btns.forEach(function (b, i) {
+    var label = b.querySelector('span'), name = label.textContent, t;
+    b.addEventListener('click', function () {
+      if (i === 0) {
+        var banner = document.getElementById('banner');
+        if (document.getElementById('mapView').hidden) banner.click();
+        document.querySelector('.feed').scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      label.textContent = 'Soon'; clearTimeout(t);
+      t = setTimeout(function () { label.textContent = name; }, 1800);
+    });
   });
 })();
