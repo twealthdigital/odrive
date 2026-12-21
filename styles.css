@@ -44,7 +44,7 @@ h1 em { font-style: normal; color: #c6ee22; }
 /* home screen */
 .app { position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; width: min(100%, 460px); display: none; flex-direction: column; background: #ececec; color: #111; overflow: hidden; }
 .app.show { display: flex; }
-.top { display: flex; align-items: center; justify-content: space-between; padding: calc(max(env(safe-area-inset-top, 0px), 54px) + 10px) 18px 0; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: calc(max(env(safe-area-inset-top, 0px), 54px) + 10px) 18px 12px; }
 .who { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .avatar { width: 46px; height: 46px; border-radius: 50%; background: #111; color: #c6ee22; display: grid; place-items: center; font-weight: 800; font-size: 18px; flex: none; }
 .name { display: flex; flex-direction: column; gap: 3px; min-width: 0; }

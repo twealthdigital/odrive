@@ -1,4 +1,4 @@
-.feed { min-height: 0; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; }
+.feed { min-height: 0; overflow-y: auto; padding: 4px 18px 16px; display: flex; flex-direction: column; }
 .banner { position: relative; border-radius: 26px; background: #1d1e1c; color: #fff; overflow: hidden; cursor: pointer; flex: none; }
 .banner.is-map { transition: height .3s ease; }
 .banner:not(.big) :is(#zin, #zout, #follow) { display: none; }
