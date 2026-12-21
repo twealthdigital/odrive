@@ -10,6 +10,7 @@
         document.querySelector('.feed').scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
+      if (name === 'Pickup') { openSend(); return; }
       label.textContent = 'Soon'; clearTimeout(t);
       t = setTimeout(function () { label.textContent = name; }, 1800);
     });

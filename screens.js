@@ -22,6 +22,7 @@
     if (name !== 'home') { app.style.setProperty('--p', 0); app.classList.remove('compact'); } else onScroll();
   }
   app.dataset.tab = 'home';
+  tabs[2].addEventListener('click', function () { setTab('send'); });
   tabs[0].addEventListener('click', function () { setTab('home'); });
   tabs[1].addEventListener('click', function () { setTab('ships'); });
 

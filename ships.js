@@ -6,9 +6,7 @@
     if (document.getElementById('mapView').hidden) banner.click();
     feed.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  document.getElementById('send').addEventListener('click', function () {
-    this.querySelector('span').textContent = 'Booking opens soon';
-  });
+  document.getElementById('send').addEventListener('click', openSend);
   // keep the first card in step with the truck on the banner
   setInterval(function () {
     var done = parseFloat(document.getElementById('done').dataset.f) || 0;
@@ -16,4 +14,5 @@
     first.querySelectorAll('.steps i').forEach(function (dot, i) { dot.classList.toggle('on', i < reached); });
   }, 500);
 })();
-document.getElementById('book').addEventListener('click', function () { this.textContent = 'Booking opens soon'; });
+document.getElementById('book').addEventListener('click', openSend);
+function openSend() { document.querySelector('.tabs button[aria-label="Send"]').click(); }

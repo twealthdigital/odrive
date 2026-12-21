@@ -1,0 +1,31 @@
+/* send a package: the booking steps */
+.bscreen { display: none; flex: 1; min-height: 0; overflow-y: auto; flex-direction: column; gap: 12px; padding: 4px 18px 16px; }
+.app[data-tab="send"] .feed { display: none; }
+.app[data-tab="send"] .bscreen { display: flex; }
+.bscreen > * { flex: none; }
+.bstep { margin: -6px 2px 0; color: #6b6e66; font-size: 13px; }
+.bscreen form { display: flex; flex-direction: column; gap: 12px; }
+.bcard { margin: 0; min-width: 0; padding: 16px; border: 0; border-radius: 24px; background: #fff; color: #111; }
+.bcard[hidden], .bnav button[hidden] { display: none; }
+.bcard legend { float: left; width: 100%; margin-bottom: 12px; padding: 0; font-size: 16px; font-weight: 700; }
+.bcard legend + * { clear: both; }
+.bcard > label { display: block; margin-top: 10px; color: #6b6e66; font-size: 12.5px; }
+.bcard input:not([type=radio]) { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 13px 14px; border: 2px solid transparent; border-radius: 14px; background: #f0f0ed; color: #111; font: inherit; font-size: 16px; outline: 0; }
+.bcard input:focus { border-color: #111; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick input { position: absolute; opacity: 0; }
+.pick span { display: block; padding: 10px 14px; border-radius: 999px; background: #f0f0ed; font-size: 14px; font-weight: 700; cursor: pointer; }
+.pick input:checked + span { background: #c6ee22; }
+.pick input:focus-visible + span { outline: 2px solid #111; }
+.sum { margin: 0; clear: both; }
+.sum dt { color: #8a8d86; font-size: 12.5px; }
+.sum dd { margin: 2px 0 10px; font-weight: 700; overflow-wrap: anywhere; }
+.bnav { display: flex; gap: 10px; }
+.bnav button, .done button { flex: 1; padding: 15px; border: 0; border-radius: 999px; background: #111; color: #c6ee22; font: inherit; font-weight: 700; cursor: pointer; }
+.bnav #bBack { flex: 0 0 96px; background: #fff; color: #111; }
+.done button { width: 100%; }
+.app[data-tab="send"] .bscreen > *, .app[data-tab="send"] #bForm > * { animation: riseIn .3s linear both; }
+.app[data-tab="send"] .bscreen > .stitle { animation-name: dropIn; }
+.app[data-tab="send"] #bForm > :nth-of-type(2) { animation-delay: .08s; }
+.app[data-tab="send"] .bnav { animation-delay: .14s; }
+.bscreen form[hidden], .bstep[hidden], .done[hidden] { display: none; }
