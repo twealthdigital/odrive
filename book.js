@@ -1,7 +1,7 @@
 // Send a package: pickup, drop-off, summary, package, success
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var screen = $('bookScreen'), form = $('bForm'), pack = $('bPack'), data = {}, editing, busy = false, lastRef;
+  var screen = $('bookScreen'), form = $('bForm'), pack = $('bPack'), data = {}, editing, busy = false, lastRef, truck = null;
   var tabs = document.querySelectorAll('.tabs button');
   var all = function (s) { return [].slice.call(screen.querySelectorAll(s)); };
 
@@ -21,6 +21,24 @@
     });
     screen.scrollTop = 0;
   }
+  // same steps for a parcel or a whole truck; a truck skips the parcel choices
+  function setTruck(t) {
+    truck = t;
+    screen.querySelector('.bhead h2').textContent = t ? 'Book ' + t.name : 'Send a package';
+    pack.querySelector('h3').textContent = t ? 'What are you moving?' : 'What are you sending?';
+    [].forEach.call(pack.querySelectorAll('.pick'), function (p) { p.hidden = !!t; });
+    pack.querySelectorAll('h3')[1].hidden = !!t;
+    if (t) pack.elements.weight.max = t.kg; else pack.elements.weight.removeAttribute('max');
+    $('bSend').textContent = t ? 'Book truck' : 'Send package';
+  }
+  tabs[2].addEventListener('click', function () { if (truck) reset(); });
+  [].forEach.call(document.querySelectorAll('.tbook'), function (b) {
+    b.addEventListener('click', function () {
+      if (busy) return;
+      reset(); tabs[2].click(); setTruck({ name: b.dataset.name, kg: +b.dataset.kg });
+    });
+  });
+  document.getElementById('book').addEventListener('click', function () { tabs[3].click(); });
   // the button shrinks to a spinning tyre, then moves on
   function load(btn, next) {
     var text = btn.textContent;
@@ -68,18 +86,19 @@
       window.ODShipments.add({
         ref: lastRef, from: short(data.pickup.addr), to: short(data.drop.addr),
         pickup: data.pickup, drop: data.drop,
-        kind: d.get('kind'), weight: d.get('weight'), speed: d.get('speed'), note: d.get('note').trim(),
+        truck: !!truck, kind: truck ? truck.name : d.get('kind'), weight: d.get('weight'), speed: truck ? 'Full truck' : d.get('speed'), note: d.get('note').trim(),
         time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
       });
       $('bRef').textContent = lastRef;
       view($('bDone'));
     });
   });
-  function reset() { data = {}; pack.reset(); view($('bStops')); }
+  function reset() { data = {}; pack.reset(); setTruck(null); view($('bStops')); }
   $('bBack').addEventListener('click', function () {
     if (busy) return;
     if (!$('bDone').hidden) { reset(); tabs[0].click(); }
     else if ($('bStops').hidden) view($('bStops'));
+    else if (truck) { reset(); tabs[3].click(); }
     else tabs[0].click();
   });
   $('bView').addEventListener('click', function () { reset(); tabs[1].click(); window.ODShipments.open(lastRef); });

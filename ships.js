@@ -14,5 +14,4 @@
     first.querySelectorAll('.steps i').forEach(function (dot, i) { dot.classList.toggle('on', i < reached); });
   }, 500);
 })();
-document.getElementById('book').addEventListener('click', openSend);
 function openSend() { document.querySelector('.tabs button[aria-label="Send"]').click(); }

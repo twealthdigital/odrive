@@ -25,6 +25,7 @@
   tabs[2].addEventListener('click', function () { setTab('send'); });
   tabs[0].addEventListener('click', function () { setTab('home'); });
   tabs[1].addEventListener('click', function () { setTab('ships'); });
+  tabs[3].addEventListener('click', function () { setTab('trucks'); document.getElementById('truckScreen').scrollTop = 0; });
 
   // shipments: a stack of cards, newest first; tap one for the full details
   var ship1 = document.getElementById('ship1');
@@ -74,14 +75,14 @@
       el('div', 'route', null, pair('From', s.from), el('span', 'arrow', '\u2192'), pair('To', s.to)),
       el('div', 'eta2', null,
         s.first ? pair('Arrival', 'Today, 4:07 PM') : pair('Booked', s.time),
-        s.first ? pair('Time left', done ? 'Arrived' : '2h 20m') : pair('Speed', s.speed)));
+        s.first ? pair('Time left', done ? 'Arrived' : '2h 20m') : pair(s.truck ? 'Service' : 'Speed', s.speed)));
     if (s.first) {
       steps = [['Picked up', 'Lagos \u00b7 8:15 AM'], ['Left the Lagos hub', '9:40 AM'], ['Reached Sagamu', '12:05 PM'], ['Out for delivery', 'Ibadan \u00b7 3:20 PM'],
         ['Delivered', done ? 'Ibadan \u00b7 ' + document.getElementById('doneAt').textContent : 'Est. 4:07 PM']];
       rows = [['Vehicle', 'ODrive truck'], ['Package', '1 box \u00b7 12 kg'], ['Service', 'Standard'], ['Receiver', 'Fortune'], ['Payment', 'Paid \u00b7 \u20a68,500'], ['Delivery code', '4821']];
     } else {
       steps = [['Booked', s.time], ['Picked up', 'Waiting for pickup'], ['Out for delivery', ''], ['Delivered', '']];
-      rows = [['Pickup address', s.pickup.addr], ['Drop-off address', s.drop.addr], ['Package', s.kind], ['Weight', s.weight + ' kg'], ['Service', s.speed], ['Note for driver', s.note || 'None']];
+      rows = [['Pickup address', s.pickup.addr], ['Drop-off address', s.drop.addr], [s.truck ? 'Truck' : 'Package', s.kind], ['Weight', s.weight + ' kg'], ['Service', s.speed], ['Note for driver', s.note || 'None']];
     }
     var at = done ? steps.length : s.first ? 2 : 0;
     var tl = el('ol', 'tl');

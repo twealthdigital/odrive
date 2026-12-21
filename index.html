@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="banner.css?v=8">
 <link rel="stylesheet" href="ships.css?v=6">
 <link rel="stylesheet" href="more.css?v=4">
-<link rel="stylesheet" href="screens.css?v=10">
+<link rel="stylesheet" href="screens.css?v=11">
 <link rel="stylesheet" href="book.css?v=3">
 </head>
 <body>
@@ -158,6 +158,28 @@
     <div id="sList"></div>
     <div id="sDetail" hidden></div>
   </section>
+  <section class="screen" id="truckScreen" aria-label="Available trucks">
+    <h2 class="stitle">Trucks</h2>
+    <p class="tintro">Hire a whole truck for loads too big to send as a parcel.</p>
+    <article class="scard tcard">
+      <img src="truck.webp" alt="ODrive Lime Hauler truck">
+      <div class="rowtop"><h3>Lime Hauler</h3><span class="chip">Available</span></div>
+      <small>Shop stock and house moves · up to 20 tonnes</small>
+      <button type="button" class="tbook" data-name="Lime Hauler" data-kg="20000">Book this truck</button>
+    </article>
+    <article class="scard tcard">
+      <img src="truck2.webp" alt="ODrive White Cargo truck">
+      <div class="rowtop"><h3>White Cargo</h3><span class="chip">Available</span></div>
+      <small>Goods going between states · up to 25 tonnes</small>
+      <button type="button" class="tbook" data-name="White Cargo" data-kg="25000">Book this truck</button>
+    </article>
+    <article class="scard tcard">
+      <img src="truck3.webp" alt="ODrive Black Titan truck">
+      <div class="rowtop"><h3>Black Titan</h3><span class="chip">Available</span></div>
+      <small>Heavy and bulk loads · up to 30 tonnes</small>
+      <button type="button" class="tbook" data-name="Black Titan" data-kg="30000">Book this truck</button>
+    </article>
+  </section>
   <section class="bscreen" id="bookScreen" aria-label="Send a package">
     <header class="bhead"><button type="button" id="bBack" aria-label="Back">&larr;</button><h2>Send a package</h2><button type="button" class="go" id="bCont" hidden>Continue</button></header>
     <div id="bStops">
@@ -179,9 +201,9 @@
 <script src="animate.js"></script>
 <script src="app.js?v=2"></script>
 <script src="banner.js?v=7"></script>
-<script src="ships.js?v=7"></script>
+<script src="ships.js?v=8"></script>
 <script src="more.js?v=3"></script>
-<script src="screens.js?v=4"></script>
-<script src="book.js?v=4"></script>
+<script src="screens.js?v=5"></script>
+<script src="book.js?v=5"></script>
 </body>
 </html>
