@@ -2,7 +2,7 @@ window.addEventListener('load', function () {
   var svg = document.querySelector('.splash svg');
   var home = document.querySelector('.home');
   var parts = {};
-  ['stage', 'streaks', 'text', 'wheel', 'ghost1', 'ghost2', 'spin', 'blur'].forEach(function (id) {
+  ['stage', 'streaks', 'textD', 'textR', 'wheel', 'ghost1', 'ghost2', 'spin', 'blur'].forEach(function (id) {
     parts[id] = document.getElementById(id);
   });
   var cancel = null;

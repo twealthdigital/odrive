@@ -9,7 +9,7 @@ const lerp = (a, b, t) => a + (b - a) * t
 const WC = { x: 311, y: 512 } // wheel centre in logo space
 const R = 85 // rim radius, links spin speed to travel speed
 // all times in ms
-const T = { textIn: 900, wheelStart: 500, hit: 1750, rev: 2400, exit: 4500 }
+const T = { textIn: 800, wheelStart: 150, hit: 1100, rev: 1750, exit: 3700 }
 
 function play(parts, svg, onDone) {
   const rect = svg.getBoundingClientRect()
@@ -38,12 +38,14 @@ function play(parts, svg, onDone) {
 
     // 3. impact: squash, recoil and the text gets kicked forward
     const hq = clamp(t, T.hit, T.rev)
-    const bump = Math.sin(Math.PI * Math.min(hq * 1.6, 1)) * (1 - hq)
-    const kick = 46 * bump
-    const recoil = -16 * bump
+    const bumpOf = (q) => Math.sin(Math.PI * Math.min(q * 1.6, 1)) * (1 - q)
+    const bump = bumpOf(hq) // tyre rams the D
+    const late = bumpOf(clamp(hq - 0.12, 0, 1)) // wave travels on into "rive"
+    const kick = 26 * late
+    const recoil = 14 * bump - 8 * late
 
     // 4. lean back, then accelerate away pushing "Drive"
-    const lean = Math.sin((Math.PI / 2) * clamp(t, 1900, 2400))
+    const lean = Math.sin((Math.PI / 2) * clamp(t, 1250, 1750))
     const eq = clamp(t, T.rev, T.exit)
     const stageX = -22 * lean + (exitOff + 22) * in3(eq)
     const stageSpeed = ((exitOff + 22) * 3 * eq * eq) / (T.exit - T.rev)
@@ -55,15 +57,18 @@ function play(parts, svg, onDone) {
     angle += w * dt
     const blur = Math.min(1, w / 0.9)
 
-    const sqW = 1 - 0.1 * bump + 0.03 * Math.sin(t * 0.05) * lean
+    const sqW = 1 - 0.06 * bump + 0.03 * Math.sin(t * 0.05) * lean
     const sqH = 1 + 0.05 * bump
-    const sqT = 1 - 0.08 * bump
+    const sqD = 1 - 0.13 * bump // D body squashes against the tyre
+    const sqR = 1 - 0.05 * late
+    const skewT = `translate(429 590) skewX(${textSkew}) translate(-429 -590)`
     const shake = t > T.hit ? Math.sin(t * 0.09) * (1.4 * (1 - eq) + eq * 0.8) : 0
     const skew = -14 * in2(eq)
 
     parts.stage.setAttribute('transform', `translate(${stageX} 0) translate(${WC.x} ${WC.y}) skewX(${skew}) translate(${-WC.x} ${-WC.y})`)
     parts.wheel.setAttribute('transform', `translate(${wheelX + recoil} ${shake}) translate(${WC.x} ${WC.y + 110}) scale(${sqW} ${sqH}) translate(${-WC.x} ${-(WC.y + 110)})`)
-    parts.text.setAttribute('transform', `translate(${textX + kick} 0) translate(429 590) skewX(${textSkew}) scale(${sqT} ${1 + 0.04 * bump}) translate(-429 -590)`)
+    parts.textD.setAttribute('transform', `translate(${textX + kick} 0) ${skewT} translate(557 590) scale(${sqD} ${1 + 0.06 * bump}) translate(-557 -590)`)
+    parts.textR.setAttribute('transform', `translate(${textX + kick} 0) ${skewT} translate(557 590) scale(${sqR} ${1 + 0.03 * late}) translate(-557 -590)`)
     parts.spin.setAttribute('transform', `rotate(${angle})`)
     parts.ghost1.setAttribute('transform', `rotate(${angle - 16})`)
     parts.ghost2.setAttribute('transform', `rotate(${angle - 32})`)
