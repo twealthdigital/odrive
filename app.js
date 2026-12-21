@@ -58,9 +58,9 @@ window.addEventListener('load', function () {
 
   var appEl = $('app');
   function openApp() { home.classList.add('gone'); appEl.classList.add('show'); }
-  [].slice.call(document.querySelectorAll('.tabs button:not(.me)')).forEach(function (b) {
+  [].slice.call(document.querySelectorAll('.tabs button')).forEach(function (b) {
     b.addEventListener('click', function () {
-      [].slice.call(document.querySelectorAll('.tabs button:not(.me)')).forEach(function (o) { o.classList.toggle('on', o === b); });
+      [].slice.call(document.querySelectorAll('.tabs button')).forEach(function (o) { o.classList.toggle('on', o === b); });
     });
   });
 

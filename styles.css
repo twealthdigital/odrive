@@ -62,9 +62,13 @@ h1 em { font-style: normal; color: #c6ee22; }
 .scan { width: 54px; height: 54px; border-radius: 20px; flex: none; }
 .feed { flex: 1; }
 .tabs { display: flex; justify-content: space-between; gap: 6px; margin: 0 16px calc(max(env(safe-area-inset-bottom, 0px), 14px) + 6px); padding: 8px; border-radius: 34px; background: #fff; box-shadow: 0 8px 28px rgba(0,0,0,.08); }
-.tabs button { flex: 1; height: 48px; border: 0; border-radius: 24px; background: #ececec; color: #111; display: grid; place-items: center; cursor: pointer; }
-.tabs button.on { background: #111; color: #fff; }
-.tabs .me { flex: none; width: 48px; background: #111; color: #c6ee22; }
+.tabs button { flex: 0 0 48px; min-width: 48px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: #ececec; color: #111; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; transition: flex-grow .35s cubic-bezier(.4, 0, .2, 1), background .25s linear, color .25s linear; }
+.tabs button svg { flex: none; }
+.tabs button span { max-width: 0; margin-left: 0; opacity: 0; overflow: hidden; white-space: nowrap; font-size: 14px; font-weight: 700; transition: max-width .35s cubic-bezier(.4, 0, .2, 1), margin-left .35s cubic-bezier(.4, 0, .2, 1), opacity .2s linear; }
+.tabs button.on { flex-grow: 1; background: #111; color: #fff; }
+.tabs button.on span { max-width: 96px; margin-left: 8px; opacity: 1; transition-delay: 0s, 0s, .1s; }
+.tabs .me { background: #111; color: #c6ee22; }
+.tabs .me.on span { color: #c6ee22; }
 .app.show .top { animation: dropIn .3s linear both; }
 .app.show .searchrow { animation: dropIn .3s linear .08s both; }
 .app.show .tabs { animation: riseIn .3s linear .12s both; }
