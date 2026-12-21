@@ -2,6 +2,7 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var banner = $('banner'), lineView = $('lineView'), mapView = $('mapView'), map = $('map');
+  var lineEl = document.querySelector('#lineView .line');
   var route = $('route'), travelled = $('travelled'), truck = [$('cab'), $('trailer')];
   var len = route.getTotalLength(), d = len * 0.12, last = 0;
   var cam = { x: 160, y: 380, w: 300, follow: true };
@@ -98,8 +99,12 @@
     d += 34 * Math.max(0.4, 1 - bend / 70) * ends * dt;
     if (d >= len - 0.5) d = 0;
     var f = d / len;
-    $('mini').style.left = f * 100 + '%';
-    $('done').style.width = f * 100 + '%';
+    // the truck's front rides the end of the green line; it reaches the last stop exactly on arrival
+    var lw = lineEl.clientWidth, tw = $('mini').offsetWidth;
+    var pct = lw ? (f * lw + (tw / 2) * (1 - f)) / lw * 100 : f * 100;
+    $('mini').style.left = pct + '%';
+    $('done').style.width = pct + '%';
+    $('done').dataset.f = f;
     $('eta').textContent = $('eta2').textContent = eta(1 - f);
     if (!mapView.hidden) {
       var p = place(truck[0], d);

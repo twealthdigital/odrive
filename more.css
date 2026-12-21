@@ -1,0 +1,42 @@
+/* Services (white) and How it works (dark) sections under the promo banner */
+.svc, .how { flex: none; margin-top: 12px; padding: 22px 18px; border-radius: 26px; }
+.svc { background: #fff; color: #111; }
+.how { background: #1d1e1c; color: #fff; margin-bottom: 8px; }
+.head { margin-bottom: 16px; }
+.head small { display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #6f8613; }
+.how .head small { color: #c6ee22; }
+.head h2 { margin: 0 0 6px; font-size: 23px; line-height: 1.15; font-weight: 800; letter-spacing: -.3px; }
+.head p { margin: 0; font-size: 14px; line-height: 1.5; color: #6b6e66; }
+.how .head p { color: #a3a69e; }
+
+.svc .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.svc article { min-width: 0; padding: 14px; border-radius: 18px; background: #f4f4f1; border: 1px solid #e6e7e2; }
+.svc .ic { width: 40px; height: 40px; margin-bottom: 12px; border-radius: 50%; background: #111; color: #c6ee22; display: grid; place-items: center; }
+.svc h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 700; line-height: 1.25; }
+.svc article p { margin: 0; font-size: 12.5px; line-height: 1.45; color: #6b6e66; }
+
+.steps4 { margin: 0; padding: 0; list-style: none; }
+.steps4 li { position: relative; display: flex; gap: 14px; padding-bottom: 18px; }
+.steps4 li:last-child { padding-bottom: 0; }
+.steps4 li::before { content: ""; position: absolute; left: 16px; top: 36px; bottom: 2px; border-left: 2px dashed #44463f; }
+.steps4 li:last-child::before { display: none; }
+.steps4 b { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #c6ee22; color: #111; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+.steps4 h3 { margin: 6px 0 3px; font-size: 15px; font-weight: 700; }
+.steps4 p { margin: 0; font-size: 13px; line-height: 1.45; color: #a3a69e; }
+
+.track { margin-top: 22px; padding: 16px; border-radius: 20px; background: #2a2b28; }
+.track label { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 700; }
+.track .row { display: flex; gap: 8px; }
+.track input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 0; border-radius: 14px; background: #fff; color: #111; font: inherit; font-size: 15px; outline: 0; }
+.track input::placeholder { color: #8a8d86; }
+.track input:focus-visible { box-shadow: 0 0 0 2px #c6ee22; }
+.track button { flex: none; height: 46px; padding: 0 20px; border: 0; border-radius: 14px; background: #c6ee22; color: #111; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.track output { display: block; margin-top: 10px; font-size: 13px; line-height: 1.45; color: #a3a69e; }
+.track output:empty { display: none; }
+.track output b { color: #c6ee22; font-size: 13px; }
+
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.act { height: 46px; border: 1px solid #44463f; border-radius: 23px; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.act:first-child { background: #fff; border-color: #fff; color: #111; }
+.app.show .svc { animation: riseIn .3s linear .18s both; }
+.app.show .how { animation: riseIn .3s linear .22s both; }

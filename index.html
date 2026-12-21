@@ -6,8 +6,9 @@
 <meta name="theme-color" content="#000000">
 <title>ODrive</title>
 <link rel="stylesheet" href="styles.css?v=2">
-<link rel="stylesheet" href="banner.css?v=4">
+<link rel="stylesheet" href="banner.css?v=5">
 <link rel="stylesheet" href="ships.css?v=5">
+<link rel="stylesheet" href="more.css?v=1">
 </head>
 <body>
 <div class="splash">
@@ -98,7 +99,7 @@
         <div class="driver"><img class="avatar" src="tunde.webp" alt="Tunde Bello"><div><b>Tunde Bello</b><small>Delivery Person</small></div><div class="eta"><b id="eta">2h 20m</b><small>to delivery</small></div></div>
         <div class="line">
           <span class="done" id="done"></span><i style="left:0"></i><i style="left:50%"></i><i style="left:100%"></i>
-          <span class="mini" id="mini"><svg viewBox="0 0 74 33" style="width:112px;height:50px" aria-hidden="true"><rect x="1" y="2" width="50" height="23" rx="2" fill="#fff"/><rect x="1" y="22" width="50" height="3" fill="#c6ee22"/><image href="logo.webp" x="2" y="3" width="48" height="19"/><path d="M54 8h11l8 10v7H54z" fill="#c6ee22"/><path d="M59 11h5l5 6H59z" fill="#555"/><g fill="#111" stroke="#bbb" stroke-width="2"><circle cx="11" cy="27" r="4.5"/><circle cx="23" cy="27" r="4.5"/><circle cx="62" cy="27" r="4.5"/></g></svg></span>
+          <span class="mini" id="mini"><svg viewBox="0 0 74 33" style="width:84px;height:37.5px" aria-hidden="true"><rect x="1" y="2" width="50" height="23" rx="2" fill="#fff"/><rect x="1" y="22" width="50" height="3" fill="#c6ee22"/><image href="logo-black.webp" x="2" y="3" width="48" height="19"/><path d="M54 8h11l8 10v7H54z" fill="#c6ee22"/><path d="M59 11h5l5 6H59z" fill="#555"/><g fill="#111" stroke="#bbb" stroke-width="2"><circle cx="11" cy="27" r="4.5"/><circle cx="23" cy="27" r="4.5"/><circle cx="62" cy="27" r="4.5"/></g></svg></span>
           <small class="first" style="left:0">Lagos</small><small style="left:50%">Sagamu</small><small class="last" style="left:100%">Ibadan</small>
         </div>
         <small class="hint">Tap to see it on the map</small>
@@ -139,7 +140,33 @@
       <div><strong>Move anything,<br>anywhere</strong><button type="button" id="book">Book a truck</button></div>
       <img src="truck3.webp" alt="ODrive black truck">
     </section>
-  </div>
+
+  <section class="svc" aria-labelledby="svcT">
+    <div class="head"><small>What we do</small><h2 id="svcT">Our services</h2><p>Everything you need to move goods, from a single parcel to a full load.</p></div>
+    <div class="grid">
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Express Delivery</h3><p>Same-day and next-day parcels within the city.</p></article>
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><h3>Freight &amp; Haulage</h3><p>Full and part loads between Nigerian cities.</p></article>
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 3l9 6v11H3z"/><path d="M8 20v-6h8v6"/></svg></span><h3>Warehousing</h3><p>Secure storage, stock counts and dispatch.</p></article>
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 0 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Door-to-Door</h3><p>Pickup from your address, delivery to theirs.</p></article>
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Cargo Insurance</h3><p>Cover for your goods from pickup to handover.</p></article>
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span><h3>Returns</h3><p>Easy return pickups for your customers.</p></article>
+    </div>
+  </section>
+  <section class="how" aria-labelledby="howT">
+    <div class="head"><small>How it works</small><h2 id="howT">Ship in four steps</h2><p>Simple, clear and tracked from start to finish.</p></div>
+    <ol class="steps4">
+      <li><b>1</b><div><h3>Book a pickup</h3><p>Tell us what you are sending and where it is going.</p></div></li>
+      <li><b>2</b><div><h3>We collect</h3><p>A driver picks up your package from your door.</p></div></li>
+      <li><b>3</b><div><h3>Track it live</h3><p>Follow every movement on the map until it arrives.</p></div></li>
+      <li><b>4</b><div><h3>Delivered</h3><p>The receiver signs and you get a confirmation.</p></div></li>
+    </ol>
+    <form class="track" id="trackForm" novalidate>
+      <label for="trackInput">Track a shipment</label>
+      <div class="row"><input id="trackInput" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter tracking number"><button type="submit">Track</button></div>
+      <output id="trackOut" aria-live="polite"></output>
+    </form>
+    <div class="acts"><button type="button" class="act">Get a quote</button><button type="button" class="act">Schedule pickup</button></div>
+  </section>  </div>
   <nav class="tabs" aria-label="Main">
     <button class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg><span>Home</span></button>
     <button aria-label="Shipments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Shipments</span></button>
@@ -150,7 +177,8 @@
 </div>
 <script src="animate.js"></script>
 <script src="app.js"></script>
-<script src="banner.js?v=4"></script>
-<script src="ships.js?v=5"></script>
+<script src="banner.js?v=5"></script>
+<script src="ships.js?v=6"></script>
+<script src="more.js?v=1"></script>
 </body>
 </html>

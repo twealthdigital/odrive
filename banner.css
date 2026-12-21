@@ -18,7 +18,7 @@ img.avatar { object-fit: cover; }
 .line::before, .line .done { content: ""; position: absolute; left: 0; top: 40px; height: 3px; border-radius: 3px; }
 .line::before { right: 0; background: #44463f; }
 .line .done { background: #c6ee22; }
-.line .mini { position: absolute; top: -8px; transform: translateX(-50%); }
+.line .mini { position: absolute; top: 4px; transform: translateX(-100%); }
 .line i { position: absolute; top: 37px; width: 9px; height: 9px; border-radius: 50%; background: #b9bbb4; transform: translateX(-50%); }
 .line small { position: absolute; top: 52px; transform: translateX(-50%); }
 .line small.first { transform: none; }
