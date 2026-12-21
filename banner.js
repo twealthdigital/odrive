@@ -19,7 +19,7 @@
     lineView.hidden = isMap; mapView.hidden = !isMap; banner.classList.toggle('is-map', isMap);
     expand(false);
     if (isMap) { follow(true); cam.w = 300; $('drawer').open = false; $('pop').hidden = true; }
-    banner.setAttribute('aria-label', isMap ? 'Live map. Press Escape to go back' : 'Show truck on the live map');
+    banner.setAttribute('aria-label', isMap ? 'Live map. Press Escape to go back' : 'Track your package on the live map');
   }
   function expand(on) {
     banner.classList.toggle('big', on);
@@ -45,7 +45,7 @@
     if (stop) {
       var name = stop.getAttribute('data-stop'), left = stops[name] - d / len;
       pop(name + (left > 0 ? ' · arriving in ' + eta(left) : ' · passed'));
-    } else if (t.closest('#truck')) { follow(true); cam.w = 170; pop('Tunde Bello · ' + eta(1 - d / len) + ' to Ibadan'); }
+    } else if (t.closest('#truck')) { follow(true); cam.w = 170; pop('Your package · ' + eta(1 - d / len) + ' to reach you'); }
     else show(false);
   });
   banner.addEventListener('keydown', function (e) {
