@@ -31,6 +31,7 @@
     var done = ship1.classList.contains('is-done');
     document.getElementById('sChip').textContent = done ? 'Delivered' : 'In transit';
     document.getElementById('sLeft').textContent = done ? 'Arrived' : '2h 20m';
+    if (done) document.querySelector('#sTl li:last-child small').textContent = 'Ibadan · ' + document.getElementById('doneAt').textContent;
     [].slice.call(document.querySelectorAll('#sTl li')).forEach(function (li) {
       li.classList.toggle('d', done || li.classList.contains('d'));
       if (done) li.classList.remove('c');

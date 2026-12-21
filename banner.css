@@ -50,7 +50,7 @@ img.avatar { object-fit: cover; }
 #map [data-stop][data-mode="bus"] .pin { display: none; }
 
 /* delivery success */
-.banner.delivered { cursor: default; }
+.banner.delivered { cursor: default; height: 104px !important; transition: height .35s ease; }
 #doneView { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 18px 20px; background: radial-gradient(80% 90% at 14% 0%, rgba(198,238,34,.24), transparent 65%), #1d1e1c; animation: swap .35s ease both; }
 .doneTop { display: flex; align-items: center; gap: 14px; }
 .banner .ok svg { width: 54px; height: 54px; display: block; }
