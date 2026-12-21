@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>ODrive</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="banner.css">
+<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="banner.css?v=2">
 </head>
 <body>
 <div class="splash">
@@ -81,7 +81,7 @@
 <div class="app" id="app">
   <header class="top">
     <div class="who">
-      <div class="avatar">F</div>
+      <img class="avatar" src="fortune.webp" alt="Fortune">
       <div class="name"><strong>Fortune</strong><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.5 6-10a6 6 0 10-12 0c0 4.5 6 10 6 10z"/><circle cx="12" cy="11" r="2"/></svg>Lagos, Nigeria</span></div>
     </div>
     <button class="round" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><i class="ping"></i></button>
@@ -92,28 +92,32 @@
   </div>
   <div class="feed">
     <div class="banner" id="banner" role="button" tabindex="0" aria-label="Show truck on the live map">
-      <div class="view" id="lineView">
+      <div id="lineView">
         <h2>Out For Delivery</h2>
-        <div class="driver"><div class="avatar">TB</div><div><b>Tunde Bello</b><small>Delivery Person</small></div><div class="eta"><b id="eta">2h 20m</b><small>to delivery</small></div></div>
+        <div class="driver"><img class="avatar" src="tunde.webp" alt="Tunde Bello"><div><b>Tunde Bello</b><small>Delivery Person</small></div><div class="eta"><b id="eta">2h 20m</b><small>to delivery</small></div></div>
         <div class="line">
           <span class="done" id="done"></span><i style="left:0"></i><i style="left:50%"></i><i style="left:100%"></i>
-          <span class="mini" id="mini"><svg viewBox="0 0 74 33" style="width:74px;height:33px" aria-hidden="true"><rect x="1" y="2" width="50" height="23" rx="2" fill="#c6ee22"/><text x="26" y="18" font-size="12" font-weight="800" text-anchor="middle" fill="#111">Drive</text><path d="M54 8h11l8 10v7H54z" fill="#fff"/><path d="M59 11h5l5 6H59z" fill="#555"/><g fill="#111" stroke="#bbb" stroke-width="2"><circle cx="11" cy="27" r="4.5"/><circle cx="23" cy="27" r="4.5"/><circle cx="62" cy="27" r="4.5"/></g></svg></span>
+          <span class="mini" id="mini"><svg viewBox="0 0 74 33" style="width:112px;height:50px" aria-hidden="true"><rect x="1" y="2" width="50" height="23" rx="2" fill="#fff"/><rect x="1" y="22" width="50" height="3" fill="#c6ee22"/><image href="logo.webp" x="2" y="3" width="48" height="19"/><path d="M54 8h11l8 10v7H54z" fill="#c6ee22"/><path d="M59 11h5l5 6H59z" fill="#555"/><g fill="#111" stroke="#bbb" stroke-width="2"><circle cx="11" cy="27" r="4.5"/><circle cx="23" cy="27" r="4.5"/><circle cx="62" cy="27" r="4.5"/></g></svg></span>
           <small class="first" style="left:0">Lagos</small><small style="left:50%">Sagamu</small><small class="last" style="left:100%">Ibadan</small>
         </div>
         <small class="hint">Tap to see it on the map</small>
       </div>
-      <div class="view mapview" id="mapView" hidden>
-        <button class="close" type="button">Back</button>
-        <svg class="map" id="map" style="width:100%;height:270px" viewBox="0 200 300 220" aria-label="Truck route map">
-          <path d="M-200 0 L800 -70M-200 48 L800 -22M-200 96 L800 26M-200 144 L800 74M-200 192 L800 122M-200 240 L800 170M-200 288 L800 218M-200 336 L800 266M-200 384 L800 314M-200 432 L800 362M-200 480 L800 410M-200 528 L800 458M-200 576 L800 506M-160 -200 L-80 660M-104 -200 L-24 660M-48 -200 L32 660M8 -200 L88 660M64 -200 L144 660M120 -200 L200 660M176 -200 L256 660M232 -200 L312 660M288 -200 L368 660M344 -200 L424 660M400 -200 L480 660M456 -200 L536 660M512 -200 L592 660M568 -200 L648 660M624 -200 L704 660M680 -200 L760 660M736 -200 L816 660" stroke="#2b2d29" stroke-width="3" fill="none"/>
-          <path d="M-100 250 C80 220 150 420 320 360 S520 250 700 300" stroke="#1f2b33" stroke-width="16" fill="none"/>
+      <div id="mapView" hidden>
+        <svg id="map" viewBox="0 200 300 400" aria-label="Truck route map">
+          <path d="M-700 -460 L1300 -635M-700 -412 L1300 -587M-700 -364 L1300 -539M-700 -316 L1300 -491M-700 -268 L1300 -443M-700 -220 L1300 -395M-700 -172 L1300 -347M-700 -124 L1300 -299M-700 -76 L1300 -251M-700 -28 L1300 -203M-700 20 L1300 -155M-700 68 L1300 -107M-700 116 L1300 -59M-700 164 L1300 -11M-700 212 L1300 37M-700 260 L1300 85M-700 308 L1300 133M-700 356 L1300 181M-700 404 L1300 229M-700 452 L1300 277M-700 500 L1300 325M-700 548 L1300 373M-700 596 L1300 421M-700 644 L1300 469M-700 692 L1300 517M-700 740 L1300 565M-700 788 L1300 613M-700 836 L1300 661M-700 884 L1300 709M-700 932 L1300 757M-700 980 L1300 805M-700 1028 L1300 853M-700 1076 L1300 901M-700 1124 L1300 949M-700 -600 L-500 1100M-644 -600 L-444 1100M-588 -600 L-388 1100M-532 -600 L-332 1100M-476 -600 L-276 1100M-420 -600 L-220 1100M-364 -600 L-164 1100M-308 -600 L-108 1100M-252 -600 L-52 1100M-196 -600 L4 1100M-140 -600 L60 1100M-84 -600 L116 1100M-28 -600 L172 1100M28 -600 L228 1100M84 -600 L284 1100M140 -600 L340 1100M196 -600 L396 1100M252 -600 L452 1100M308 -600 L508 1100M364 -600 L564 1100M420 -600 L620 1100M476 -600 L676 1100M532 -600 L732 1100M588 -600 L788 1100M644 -600 L844 1100M700 -600 L900 1100M756 -600 L956 1100M812 -600 L1012 1100M868 -600 L1068 1100M924 -600 L1124 1100M980 -600 L1180 1100M1036 -600 L1236 1100M1092 -600 L1292 1100M1148 -600 L1348 1100" stroke="#2b2d29" stroke-width="3" fill="none"/>
+          <path d="M-700 330 C-200 100 150 420 320 360 S700 150 1300 300" stroke="#1f2b33" stroke-width="16" fill="none"/>
           <path id="route" d="M60 420 H130 Q160 420 165 390 L175 340 Q180 315 210 310 L265 300 Q295 295 295 265 V225 Q298 200 325 198 L400 190 Q425 186 432 160 L445 115 Q452 92 480 90 H545" stroke="#55584f" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
           <path id="travelled" d="M60 420 H130 Q160 420 165 390 L175 340 Q180 315 210 310 L265 300 Q295 295 295 265 V225 Q298 200 325 198 L400 190 Q425 186 432 160 L445 115 Q452 92 480 90 H545" stroke="#c6ee22" stroke-width="4" fill="none"/>
-          <circle cx="60" cy="420" r="7" fill="#191a18" stroke="#c6ee22" stroke-width="3"/><text x="60" y="444" fill="#b9bbb4" font-size="12" text-anchor="middle">Lagos</text><circle cx="295" cy="245" r="7" fill="#191a18" stroke="#c6ee22" stroke-width="3"/><text x="295" y="269" fill="#b9bbb4" font-size="12" text-anchor="middle">Sagamu</text><circle cx="545" cy="90" r="7" fill="#191a18" stroke="#c6ee22" stroke-width="3"/><text x="545" y="114" fill="#b9bbb4" font-size="12" text-anchor="middle">Ibadan</text>
-          <g id="trailer"><rect x="-17" y="-6" width="23" height="12" rx="2" fill="#c6ee22" stroke="#111"/></g>
-          <g id="cab"><rect x="-4" y="-5.5" width="13" height="11" rx="3" fill="#fff" stroke="#111"/><rect x="4" y="-4" width="3" height="8" fill="#444"/></g>
+          <g data-stop="Lagos"><circle cx="60" cy="420" r="20" fill="transparent"/><circle cx="60" cy="420" r="7" fill="#191a18" stroke="#c6ee22" stroke-width="3"/><text x="60" y="444" fill="#d5d7d0" font-size="12" text-anchor="middle">Lagos</text></g><g data-stop="Sagamu"><circle cx="295" cy="245" r="20" fill="transparent"/><circle cx="295" cy="245" r="7" fill="#191a18" stroke="#c6ee22" stroke-width="3"/><text x="295" y="269" fill="#d5d7d0" font-size="12" text-anchor="middle">Sagamu</text></g><g data-stop="Ibadan"><circle cx="545" cy="90" r="20" fill="transparent"/><circle cx="545" cy="90" r="7" fill="#191a18" stroke="#c6ee22" stroke-width="3"/><text x="545" y="114" fill="#d5d7d0" font-size="12" text-anchor="middle">Ibadan</text></g>
+          <g id="truck"><g id="trailer"><rect x="-17" y="-6" width="23" height="12" rx="2" fill="#fff" stroke="#111"/><rect x="-15" y="-2" width="19" height="4" fill="#c6ee22"/></g>
+          <g id="cab"><circle r="16" fill="transparent"/><rect x="-4" y="-5.5" width="13" height="11" rx="3" fill="#c6ee22" stroke="#111"/><rect x="4" y="-4" width="3" height="8" fill="#333"/></g></g>
         </svg>
-        <div class="info"><b>CTN : 98258746952515</b><div><small>Current Location</small><b id="where">Leaving Lagos</b></div><div><small>Status</small><b class="live">● in transit</b></div></div>
+        <div class="fade"></div>
+        <div class="now"><small>Current Location</small><b id="where">Leaving Lagos</b><small><span id="eta2">2h 20m</span> to delivery</small></div>
+        <div class="ctrls"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="follow" aria-label="Follow truck" aria-pressed="true">◎</button></div>
+        <div class="pop" id="pop" role="status" hidden></div>
+        <details class="drawer" id="drawer"><summary><span class="dot"></span>In transit · Details</summary>
+          <div><span><small>CTN</small><b>98258746952515</b></span><span><small>Driver</small><b>Tunde Bello</b></span><span><small>From</small><b>Lagos</b></span><span><small>To</small><b>Ibadan</b></span></div></details>
       </div>
     </div>
   </div>
@@ -127,6 +131,6 @@
 </div>
 <script src="animate.js"></script>
 <script src="app.js"></script>
-<script src="banner.js"></script>
+<script src="banner.js?v=2"></script>
 </body>
 </html>
