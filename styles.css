@@ -19,7 +19,7 @@ body.onboard .splash { visibility: hidden; }
 .copy, .slide { opacity: 0; transform: translateY(18px); transition: opacity .4s linear, transform .4s linear; }
 .home.show .copy { opacity: 1; transform: none; transition-delay: .3s; }
 .home.show .slide { opacity: 1; transform: none; transition-delay: .45s; }
-.home.go .copy, .home.go .slide { opacity: 0; transition-delay: 0s; }
+.home.leaving .copy, .home.leaving .slide { opacity: 0; transition-delay: 0s; }
 .copy { padding: 0 26px 26px; }
 .dots { display: flex; gap: 6px; margin-bottom: 16px; }
 .dots i { width: 9px; height: 9px; border-radius: 50%; background: #c6ee22; opacity: .3; transition: width .2s linear, opacity .2s linear; }

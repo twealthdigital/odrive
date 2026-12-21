@@ -31,7 +31,7 @@ window.addEventListener('load', function () {
     var dt = Math.min(now - last, 50); last = now;
     var m = max(), dir = 1;
     if (mode === 'back') { x = Math.max(0, x - 1.8 * dt); dir = -1; if (x === 0) mode = 'idle'; }
-    else if (mode === 'finish') { v += 0.006 * dt; x = Math.min(m, x + v * dt); if (x >= m) { mode = 'done'; home.classList.add('go'); stopCycle(); if (cur > -1) leaveTruck(cur); setTimeout(openApp, 650); } }
+    else if (mode === 'finish') { v += 0.006 * dt; x = Math.min(m, x + v * dt); if (x >= m) { mode = 'done'; home.classList.add('leaving'); stopCycle(); if (cur > -1) leaveTruck(cur); setTimeout(openApp, 650); } }
     var p = m > 0 ? x / m : 0;
     angle += ((0.05 + 1.7 * p * p) * dir + (mode === 'finish' ? v * 0.5 : 0)) * dt;
     tire.setAttribute('transform', 'rotate(' + angle + ')');
@@ -66,7 +66,7 @@ window.addEventListener('load', function () {
 
   var cancel = null;
   function run() {
-    home.classList.remove('show', 'go');
+    home.classList.remove('show', 'leaving');
     document.body.classList.remove('onboard');
     x = 0; v = 0; mode = 'idle';
     stopCycle(); cur = -1;
