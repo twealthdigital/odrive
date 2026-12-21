@@ -37,5 +37,12 @@
 /* oversized box bleeding off the top and sides */
 .send { position: relative; overflow: hidden; }
 .send img { position: absolute; top: -48px; left: -22px; width: 158%; max-width: none; margin: 0; }
-.send::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, #fff 45%); }
+.send::after { content: ""; position: absolute; inset: auto 0 0; height: 62%; background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.03) 12%, rgba(255,255,255,.12) 24%, rgba(255,255,255,.3) 36%, rgba(255,255,255,.55) 48%, rgba(255,255,255,.78) 58%, rgba(255,255,255,.93) 68%, #fff 80%); }
 .send strong, .send span { position: relative; z-index: 1; }
+/* short green banner */
+.promo { flex: none; position: relative; display: flex; align-items: center; height: 118px; margin-top: 12px; padding: 0 18px; border-radius: 26px; background: #c6ee22; color: #111; overflow: hidden; }
+.promo div { position: relative; z-index: 1; display: grid; justify-items: start; gap: 10px; }
+.promo strong { font-size: 18px; line-height: 1.2; }
+.promo button { border: 0; border-radius: 18px; padding: 8px 14px; background: #111; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.promo img { position: absolute; right: -8px; bottom: -14px; width: 172px; pointer-events: none; }
+.app.show .promo { animation: riseIn .3s linear .14s both; }

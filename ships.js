@@ -16,3 +16,4 @@
     first.querySelectorAll('.steps i').forEach(function (dot, i) { dot.classList.toggle('on', i < reached); });
   }, 500);
 })();
+document.getElementById('book').addEventListener('click', function () { this.textContent = 'Booking opens soon'; });
