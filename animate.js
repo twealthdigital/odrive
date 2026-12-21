@@ -1,22 +1,23 @@
-// Timeline for the ODrive intro. One rAF loop drives everything straight on the DOM (no React re-renders).
+// ODrive intro: "Drive" dashes in, the tyre dashes in and jams it, then accelerates and drives it away.
 const clamp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)))
 const out3 = (t) => 1 - Math.pow(1 - t, 3)
-const outExp = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t))
+const out4 = (t) => 1 - Math.pow(1 - t, 4)
 const in2 = (t) => t * t
 const in3 = (t) => t * t * t
 const lerp = (a, b, t) => a + (b - a) * t
 
 const WC = { x: 311, y: 512 } // wheel centre in logo space
-const R = 85 // rim radius in logo units, links spin speed to travel speed
-const T = { enter: 1200, rev: 2600, pump: 3350, exit: 4900 }
+const R = 85 // rim radius, links spin speed to travel speed
+// all times in ms
+const T = { textIn: 900, wheelStart: 500, hit: 1750, rev: 2400, exit: 4500 }
 
 function play(parts, svg, onDone) {
   const rect = svg.getBoundingClientRect()
   const unit = rect.width / 900
   const vw = window.innerWidth
-  const entry = -(377 + (rect.left + 60) / unit)
+  const wheelEntry = -(377 + (rect.left + 60) / unit)
+  const textEntry = -(875 + (rect.left + 60) / unit)
   const exitOff = (vw + 80 - rect.left) / unit
-  const textStart = -620
 
   let angle = 0, last = performance.now(), start = last, raf, done = false
 
@@ -25,51 +26,51 @@ function play(parts, svg, onDone) {
     const dt = now - last
     last = now
 
-    // wheel entry
-    const eq = clamp(t, 0, T.enter)
-    const wheelX = entry * (1 - out3(eq))
-    const entrySpeed = (-entry * 3 * Math.pow(1 - eq, 2)) / T.enter // units per ms
+    // 1. "Drive" dashes in from the left and settles
+    const tq = clamp(t, 0, T.textIn)
+    const textX = textEntry * (1 - out4(tq))
+    const textSkew = -14 * (1 - out3(tq))
 
-    // revving, pump and launch
-    const revQ = clamp(t, T.enter, T.rev)
-    const pumpQ = clamp(t, T.rev, T.pump)
-    const exitQ = clamp(t, T.pump, T.exit)
+    // 2. tyre dashes in, getting faster until it jams into the text
+    const wq = clamp(t, T.wheelStart, T.hit)
+    const wheelX = wheelEntry * (1 - in2(wq))
+    const wheelSpeed = (-wheelEntry * 2 * wq) / (T.hit - T.wheelStart) // units per ms
 
-    // stage offset: lean back, then launch
-    let stageX = -28 * Math.sin((Math.PI / 2) * pumpQ)
-    stageX += (exitOff + 28) * in3(exitQ)
-    const stageSpeed = (exitOff + 28) * 3 * Math.pow(exitQ, 2) / (T.exit - T.pump)
+    // 3. impact: squash, recoil and the text gets kicked forward
+    const hq = clamp(t, T.hit, T.rev)
+    const bump = Math.sin(Math.PI * Math.min(hq * 1.6, 1)) * (1 - hq)
+    const kick = 46 * bump
+    const recoil = -16 * bump
+
+    // 4. lean back, then accelerate away pushing "Drive"
+    const lean = Math.sin((Math.PI / 2) * clamp(t, 1900, 2400))
+    const eq = clamp(t, T.rev, T.exit)
+    const stageX = -22 * lean + (exitOff + 22) * in3(eq)
+    const stageSpeed = ((exitOff + 22) * 3 * eq * eq) / (T.exit - T.rev)
 
     // spin speed in deg per ms
-    let w = (entrySpeed / R) * 57.3
-    if (t >= T.enter) w = lerp(0.25, 1.1, in2(revQ))
-    if (t >= T.rev) w = lerp(1.1, 1.7, pumpQ) + 0.12 * Math.sin(pumpQ * 18)
-    if (t >= T.pump) w = 1.7 + (stageSpeed / R) * 57.3
+    let w = (wheelSpeed / R) * 57.3
+    if (t >= T.hit) w = lerp(0.55, 1.7, clamp(t, T.hit, T.rev)) + 0.1 * Math.sin(t * 0.03)
+    if (t >= T.rev) w = 1.7 + (stageSpeed / R) * 57.3
     angle += w * dt
     const blur = Math.min(1, w / 0.9)
 
-    // "Drive" slides out from behind the tyre
-    const textQ = clamp(t, 1500, 2700)
-    const textX = textStart * (1 - outExp(textQ))
-    const textSkew = -12 * (1 - out3(textQ))
-
-    // pumping: squash and shake while revving
-    const pump = Math.sin(pumpQ * Math.PI * 3) * Math.sin(pumpQ * Math.PI)
-    const sx = 1 + 0.05 * pump + 0.03 * Math.sin(revQ * 20) * revQ
-    const sy = 1 - 0.035 * pump
-    const shake = (t > T.enter ? 1 : 0) * (revQ * 0.8 + pumpQ * 1.2) * Math.sin(t * 0.09)
-    const skew = -14 * in2(exitQ)
+    const sqW = 1 - 0.1 * bump + 0.03 * Math.sin(t * 0.05) * lean
+    const sqH = 1 + 0.05 * bump
+    const sqT = 1 - 0.08 * bump
+    const shake = t > T.hit ? Math.sin(t * 0.09) * (1.4 * (1 - eq) + eq * 0.8) : 0
+    const skew = -14 * in2(eq)
 
     parts.stage.setAttribute('transform', `translate(${stageX} 0) translate(${WC.x} ${WC.y}) skewX(${skew}) translate(${-WC.x} ${-WC.y})`)
-    parts.wheel.setAttribute('transform', `translate(${wheelX} ${shake}) translate(${WC.x} ${WC.y + 110}) scale(${sx} ${sy}) translate(${-WC.x} ${-(WC.y + 110)})`)
-    parts.text.setAttribute('transform', `translate(${textX} 0) translate(429 590) skewX(${textSkew}) scale(${sx} ${sy}) translate(-429 -590)`)
+    parts.wheel.setAttribute('transform', `translate(${wheelX + recoil} ${shake}) translate(${WC.x} ${WC.y + 110}) scale(${sqW} ${sqH}) translate(${-WC.x} ${-(WC.y + 110)})`)
+    parts.text.setAttribute('transform', `translate(${textX + kick} 0) translate(429 590) skewX(${textSkew}) scale(${sqT} ${1 + 0.04 * bump}) translate(-429 -590)`)
     parts.spin.setAttribute('transform', `rotate(${angle})`)
     parts.ghost1.setAttribute('transform', `rotate(${angle - 16})`)
     parts.ghost2.setAttribute('transform', `rotate(${angle - 32})`)
     parts.blur.setAttribute('opacity', (blur * 0.55).toFixed(3))
     parts.spin.setAttribute('opacity', (1 - blur * 0.45).toFixed(3))
-    parts.streaks.setAttribute('opacity', Math.min(1, (t > 2800 ? 0.4 : 0) + exitQ * 1.2).toFixed(3))
-    parts.streaks.setAttribute('transform', `translate(${-60 * exitQ} 0) scale(${1 + exitQ * 2.2} 1)`)
+    parts.streaks.setAttribute('opacity', Math.min(1, (t > T.wheelStart ? 0.25 : 0) + eq * 1.2).toFixed(3))
+    parts.streaks.setAttribute('transform', `translate(${wheelX + recoil - 60 * eq} 0) scale(${1 + eq * 2.2} 1)`)
 
     if (t > T.exit - 450 && !done) { done = true; onDone() }
     if (t < T.exit) raf = requestAnimationFrame(frame)
