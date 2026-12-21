@@ -1,0 +1,12 @@
+:root { --lime: #c6ee22; --bg: #000; }
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; background: var(--bg); }
+body { overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
+.splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.splash svg { width: min(92vw, 1100px); height: auto; overflow: visible; display: block; }
+.home { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px; opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; pointer-events: none; }
+.home.show { opacity: 1; transform: none; pointer-events: auto; }
+.home h1 { margin: 0; font-size: clamp(44px, 9vw, 96px); font-weight: 900; font-style: italic; letter-spacing: -2px; color: var(--lime); }
+.home p { margin: 0; max-width: 460px; color: #b9c28a; font-size: 18px; line-height: 1.5; }
+.home button { margin-top: 10px; background: var(--lime); color: #000; border: 0; border-radius: 999px; padding: 14px 30px; font-size: 16px; font-weight: 800; cursor: pointer; }
+.home button:active { transform: scale(.97); }
