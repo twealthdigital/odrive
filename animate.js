@@ -9,7 +9,7 @@ const lerp = (a, b, t) => a + (b - a) * t
 const WC = { x: 311, y: 512 } // wheel centre in logo space
 const R = 85 // rim radius, links spin speed to travel speed
 // all times in ms
-const T = { textIn: 800, wheelStart: 150, hit: 1100, rev: 1750, exit: 3700 }
+const T = { textIn: 240, wheelStart: 120, hit: 640, rev: 1300, exit: 3000 }
 
 function play(parts, svg, onDone) {
   const rect = svg.getBoundingClientRect()
@@ -28,8 +28,11 @@ function play(parts, svg, onDone) {
 
     // 1. "Drive" dashes in from the left and settles
     const tq = clamp(t, 0, T.textIn)
-    const textX = textEntry * (1 - out4(tq))
-    const textSkew = -14 * (1 - out3(tq))
+    const landed = t > T.textIn ? t - T.textIn : 0
+    const jolt = 16 * Math.exp(-landed / 80) * Math.sin(landed * 0.1) * (landed > 0 ? 1 : 0) // hard stop, then it vibrates
+    const textX = textEntry * (1 - tq) + jolt
+    const textSkew = -24 * (1 - tq)
+    const stretch = 1 + 0.4 * (1 - tq)
 
     // 2. tyre dashes in, getting faster until it jams into the text
     const wq = clamp(t, T.wheelStart, T.hit)
@@ -45,7 +48,7 @@ function play(parts, svg, onDone) {
     const recoil = 14 * bump - 8 * late
 
     // 4. lean back, then accelerate away pushing "Drive"
-    const lean = Math.sin((Math.PI / 2) * clamp(t, 1250, 1750))
+    const lean = Math.sin((Math.PI / 2) * clamp(t, 800, 1300))
     const eq = clamp(t, T.rev, T.exit)
     const stageX = -22 * lean + (exitOff + 22) * in3(eq)
     const stageSpeed = ((exitOff + 22) * 3 * eq * eq) / (T.exit - T.rev)
@@ -61,7 +64,7 @@ function play(parts, svg, onDone) {
     const sqH = 1 + 0.05 * bump
     const sqD = 1 - 0.13 * bump // D body squashes against the tyre
     const sqR = 1 - 0.05 * late
-    const skewT = `translate(429 590) skewX(${textSkew}) translate(-429 -590)`
+    const skewT = `translate(925 590) scale(${stretch} 1) translate(-925 -590) translate(429 590) skewX(${textSkew}) translate(-429 -590)`
     const shake = t > T.hit ? Math.sin(t * 0.09) * (1.4 * (1 - eq) + eq * 0.8) : 0
     const skew = -14 * in2(eq)
 
