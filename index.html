@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#000000">
 <title>ODrive</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="banner.css">
 </head>
 <body>
 <div class="splash">
@@ -89,7 +90,33 @@
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="search" placeholder="search...." aria-label="Search"></label>
     <button class="scan" aria-label="Scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V6a2 2 0 012-2h3M15 4h3a2 2 0 012 2v3M20 15v3a2 2 0 01-2 2h-3M9 20H6a2 2 0 01-2-2v-3"/><path d="M8 12h8"/></svg></button>
   </div>
-  <div class="feed"></div>
+  <div class="feed">
+    <div class="banner" id="banner" role="button" tabindex="0" aria-label="Show truck on the live map">
+      <div class="view" id="lineView">
+        <h2>Out For Delivery</h2>
+        <div class="driver"><div class="avatar">TB</div><div><b>Tunde Bello</b><small>Delivery Person</small></div><div class="eta"><b id="eta">2h 20m</b><small>to delivery</small></div></div>
+        <div class="line">
+          <span class="done" id="done"></span><i style="left:0"></i><i style="left:50%"></i><i style="left:100%"></i>
+          <span class="mini" id="mini"><svg viewBox="0 0 74 33" style="width:74px;height:33px" aria-hidden="true"><rect x="1" y="2" width="50" height="23" rx="2" fill="#c6ee22"/><text x="26" y="18" font-size="12" font-weight="800" text-anchor="middle" fill="#111">Drive</text><path d="M54 8h11l8 10v7H54z" fill="#fff"/><path d="M59 11h5l5 6H59z" fill="#555"/><g fill="#111" stroke="#bbb" stroke-width="2"><circle cx="11" cy="27" r="4.5"/><circle cx="23" cy="27" r="4.5"/><circle cx="62" cy="27" r="4.5"/></g></svg></span>
+          <small class="first" style="left:0">Lagos</small><small style="left:50%">Sagamu</small><small class="last" style="left:100%">Ibadan</small>
+        </div>
+        <small class="hint">Tap to see it on the map</small>
+      </div>
+      <div class="view mapview" id="mapView" hidden>
+        <button class="close" type="button">Back</button>
+        <svg class="map" id="map" style="width:100%;height:270px" viewBox="0 200 300 220" aria-label="Truck route map">
+          <path d="M-200 0 L800 -70M-200 48 L800 -22M-200 96 L800 26M-200 144 L800 74M-200 192 L800 122M-200 240 L800 170M-200 288 L800 218M-200 336 L800 266M-200 384 L800 314M-200 432 L800 362M-200 480 L800 410M-200 528 L800 458M-200 576 L800 506M-160 -200 L-80 660M-104 -200 L-24 660M-48 -200 L32 660M8 -200 L88 660M64 -200 L144 660M120 -200 L200 660M176 -200 L256 660M232 -200 L312 660M288 -200 L368 660M344 -200 L424 660M400 -200 L480 660M456 -200 L536 660M512 -200 L592 660M568 -200 L648 660M624 -200 L704 660M680 -200 L760 660M736 -200 L816 660" stroke="#2b2d29" stroke-width="3" fill="none"/>
+          <path d="M-100 250 C80 220 150 420 320 360 S520 250 700 300" stroke="#1f2b33" stroke-width="16" fill="none"/>
+          <path id="route" d="M60 420 H130 Q160 420 165 390 L175 340 Q180 315 210 310 L265 300 Q295 295 295 265 V225 Q298 200 325 198 L400 190 Q425 186 432 160 L445 115 Q452 92 480 90 H545" stroke="#55584f" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+          <path id="travelled" d="M60 420 H130 Q160 420 165 390 L175 340 Q180 315 210 310 L265 300 Q295 295 295 265 V225 Q298 200 325 198 L400 190 Q425 186 432 160 L445 115 Q452 92 480 90 H545" stroke="#c6ee22" stroke-width="4" fill="none"/>
+          <circle cx="60" cy="420" r="7" fill="#191a18" stroke="#c6ee22" stroke-width="3"/><text x="60" y="444" fill="#b9bbb4" font-size="12" text-anchor="middle">Lagos</text><circle cx="295" cy="245" r="7" fill="#191a18" stroke="#c6ee22" stroke-width="3"/><text x="295" y="269" fill="#b9bbb4" font-size="12" text-anchor="middle">Sagamu</text><circle cx="545" cy="90" r="7" fill="#191a18" stroke="#c6ee22" stroke-width="3"/><text x="545" y="114" fill="#b9bbb4" font-size="12" text-anchor="middle">Ibadan</text>
+          <g id="trailer"><rect x="-17" y="-6" width="23" height="12" rx="2" fill="#c6ee22" stroke="#111"/></g>
+          <g id="cab"><rect x="-4" y="-5.5" width="13" height="11" rx="3" fill="#fff" stroke="#111"/><rect x="4" y="-4" width="3" height="8" fill="#444"/></g>
+        </svg>
+        <div class="info"><b>CTN : 98258746952515</b><div><small>Current Location</small><b id="where">Leaving Lagos</b></div><div><small>Status</small><b class="live">● in transit</b></div></div>
+      </div>
+    </div>
+  </div>
   <nav class="tabs" aria-label="Main">
     <button class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg><span>Home</span></button>
     <button aria-label="Shipments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Shipments</span></button>
@@ -100,5 +127,6 @@
 </div>
 <script src="animate.js"></script>
 <script src="app.js"></script>
+<script src="banner.js"></script>
 </body>
 </html>
