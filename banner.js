@@ -5,16 +5,28 @@
   var route = $('route'), travelled = $('travelled'), truck = [$('cab'), $('trailer')];
   var len = route.getTotalLength(), d = len * 0.12, last = 0;
   var cam = { x: 160, y: 380, w: 300, follow: true };
-  var pts = {}, moved = false, down = null, popTimer;
+  var pts = {}, moved = false, down = null, popTimer, small = '';
   var stops = { Lagos: 0, Sagamu: 0.5, Ibadan: 1 };
 
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function follow(on) { cam.follow = on; $('follow').setAttribute('aria-pressed', on); }
   function zoom(k) { cam.w = clamp(cam.w * k, 110, 800); }
   function show(isMap) {
+    // the map opens at the same height as the banner; the expand button makes it tall
+    if (isMap) banner.style.height = small = banner.offsetHeight + 'px';
+    else banner.style.height = '';
     lineView.hidden = isMap; mapView.hidden = !isMap; banner.classList.toggle('is-map', isMap);
+    expand(false);
     if (isMap) { follow(true); cam.w = 300; $('drawer').open = false; $('pop').hidden = true; }
     banner.setAttribute('aria-label', isMap ? 'Live map. Press Escape to go back' : 'Show truck on the live map');
+  }
+  function expand(on) {
+    banner.classList.toggle('big', on);
+    $('expand').setAttribute('aria-pressed', on);
+    $('expand').setAttribute('aria-label', on ? 'Shrink map' : 'Expand map');
+    $('expand').textContent = on ? '⤡' : '⤢';
+    if (!mapView.hidden) banner.style.height = on ? Math.max(340, banner.parentNode.clientHeight - 32) + 'px' : small;
+    if (!on) { follow(true); cam.w = 300; }
   }
   function pop(text) {
     $('pop').textContent = text; $('pop').hidden = false;
@@ -39,6 +51,7 @@
     if (e.key === 'Escape') show(false);
     else if (e.target === banner && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(mapView.hidden); }
   });
+  $('expand').onclick = function () { expand(!banner.classList.contains('big')); };
   $('zin').onclick = function () { zoom(0.75); };
   $('zout').onclick = function () { zoom(1.33); };
   $('follow').onclick = function () { follow(!cam.follow); if (cam.follow) cam.w = 300; };
