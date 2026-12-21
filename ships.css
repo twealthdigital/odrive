@@ -77,7 +77,7 @@
 #ship1 { padding: 14px 10px 16px 12px; }
 /* large shipment ID, slim progress line */
 #ship1 h3 { font-size: clamp(20px, 6.2vw, 25px); font-weight: 800; letter-spacing: -.4px; white-space: nowrap; }
-#ship1 small { max-width: 9ch; margin-top: 6px; font-size: clamp(21px, 6.6vw, 27px); line-height: 1.1; letter-spacing: 0; white-space: normal; word-break: break-all; font-variant-numeric: tabular-nums; }
+#ship1 small { max-width: 9ch; margin-top: 6px; font-size: clamp(17px, 5.2vw, 20px); font-weight: 500; line-height: 1.2; color: #a3a69e; white-space: normal; word-break: break-all; font-variant-numeric: tabular-nums; }
 #ship1 p { margin: 10px 0 8px; }
 #ship1 .steps { height: 3px; }
 #ship1 .steps i { width: 7px; height: 7px; }
