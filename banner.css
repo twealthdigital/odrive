@@ -43,3 +43,22 @@ img.avatar { object-fit: cover; }
 .pop { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); white-space: nowrap; padding: 9px 14px; border-radius: 14px; background: #fff; color: #111; font-size: 13px; font-weight: 700; pointer-events: none; }
 .banner:not(.big) .drawer summary { padding: 9px 16px; }
 .banner:not(.big) .drawer div { gap: 3px 10px; padding-bottom: 8px; }
+
+/* map nodes: location pin with a spinning wheel, tap to switch to a tiny bus */
+#map [data-stop] .bus { display: none; }
+#map [data-stop][data-mode="bus"] .bus { display: inline; }
+#map [data-stop][data-mode="bus"] .pin { display: none; }
+
+/* delivery success */
+.banner.delivered { cursor: default; }
+#doneView { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 18px 20px; background: radial-gradient(80% 90% at 14% 0%, rgba(198,238,34,.24), transparent 65%), #1d1e1c; animation: swap .35s ease both; }
+.doneTop { display: flex; align-items: center; gap: 14px; }
+.banner .ok svg { width: 54px; height: 54px; display: block; }
+.ok circle { fill: #c6ee22; transform-origin: 26px 26px; animation: okPop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.ok path { fill: none; stroke: #111; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: okDraw .4s ease .35s forwards; }
+@keyframes okPop { from { transform: scale(0); } }
+@keyframes okDraw { to { stroke-dashoffset: 0; } }
+.doneTop h2 { margin: 0 0 3px; font-size: 19px; }
+.doneRow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: #2a2b28; }
+.doneRow .avatar { width: 36px; height: 36px; }
+#replay { margin-left: auto; flex: none; border: 0; border-radius: 16px; padding: 8px 13px; background: #c6ee22; color: #111; font: 700 12.5px system-ui, sans-serif; cursor: pointer; }

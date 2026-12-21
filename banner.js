@@ -8,6 +8,25 @@
   var cam = { x: 160, y: 380, w: 300, follow: true };
   var pts = {}, moved = false, down = null, popTimer, small = '';
   var stops = { Lagos: 0, Sagamu: 0.5, Ibadan: 1 };
+  var doneView = $('doneView'), ship1 = $('ship1'), delivered = false;
+
+  // the package arrives: the truck stops and the banner shows the delivery success card
+  function deliver() {
+    delivered = true;
+    if (!mapView.hidden) expand(false); else banner.style.height = banner.offsetHeight + 'px';
+    lineView.hidden = true; mapView.hidden = true; doneView.hidden = false;
+    banner.classList.remove('is-map', 'big'); banner.classList.add('delivered');
+    $('doneAt').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    banner.setAttribute('aria-label', 'Package delivered');
+    ship1.classList.add('is-done');
+  }
+  function restart() {
+    delivered = false; d = 0; last = 0;
+    doneView.hidden = true; lineView.hidden = false; mapView.hidden = true;
+    banner.style.height = ''; banner.classList.remove('delivered', 'is-map', 'big');
+    banner.setAttribute('aria-label', 'Track your package on the live map');
+    ship1.classList.remove('is-done');
+  }
 
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function follow(on) { cam.follow = on; $('follow').setAttribute('aria-pressed', on); }
@@ -37,6 +56,7 @@
 
   // one click handler: controls work, drags are ignored, a plain tap goes back
   banner.addEventListener('click', function (e) {
+    if (delivered) { if (e.target.closest('#replay')) restart(); return; }
     if (mapView.hidden) { show(true); return; }
     if (e.target.closest('.ctrls, .drawer')) return;
     if (moved) { moved = false; return; }
@@ -44,11 +64,14 @@
     var stop = t.closest('[data-stop]');
     if (stop) {
       var name = stop.getAttribute('data-stop'), left = stops[name] - d / len;
+      var bus = stop.getAttribute('data-mode') !== 'bus';
+      stop.setAttribute('data-mode', bus ? 'bus' : 'pin');
       pop(name + (left > 0 ? ' · arriving in ' + eta(left) : ' · passed'));
     } else if (t.closest('#truck')) { follow(true); cam.w = 170; pop('Your package · ' + eta(1 - d / len) + ' to reach you'); }
     else show(false);
   });
   banner.addEventListener('keydown', function (e) {
+    if (delivered) return;
     if (e.key === 'Escape') show(false);
     else if (e.target === banner && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(mapView.hidden); }
   });
@@ -92,12 +115,13 @@
     return p;
   }
   function tick(now) {
+    if (delivered) { last = now; requestAnimationFrame(tick); return; }
     var dt = Math.min(now - (last || now), 50) / 1000; last = now;
     // ease off in bends and near the ends, like a real truck
     var bend = Math.abs(((heading(d + 22) - heading(d) + 540) % 360) - 180);
     var ends = Math.min(1, 0.25 + Math.min(d, len - d) / 60);
     d += 34 * Math.max(0.4, 1 - bend / 70) * ends * dt;
-    if (d >= len - 0.5) d = 0;
+    var arrived = d >= len - 0.5; if (arrived) d = len;
     var f = d / len;
     // the truck's front rides the end of the green line; it reaches the last stop exactly on arrival
     var lw = lineEl.clientWidth, tw = $('mini').offsetWidth;
@@ -106,6 +130,7 @@
     $('done').style.width = pct + '%';
     $('done').dataset.f = f;
     $('eta').textContent = $('eta2').textContent = eta(1 - f);
+    if (arrived) { deliver(); requestAnimationFrame(tick); return; }
     if (!mapView.hidden) {
       var p = place(truck[0], d);
       place(truck[1], d - 24); // the trailer follows the cab through each bend

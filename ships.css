@@ -46,3 +46,4 @@
 .promo button { border: 0; border-radius: 18px; padding: 8px 14px; background: #111; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .promo img { position: absolute; right: -8px; bottom: -14px; width: 172px; pointer-events: none; }
 .app.show .promo { animation: riseIn .3s linear .14s both; }
+#ship1.is-done .flag { animation: none; }
