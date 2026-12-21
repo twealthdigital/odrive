@@ -11,7 +11,7 @@
 .foot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 16px; }
 .foot button { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #c6ee22; color: #111; display: grid; place-items: center; cursor: pointer; }
 .ship .art { width: 70px; height: 50px; min-width: 0; }
-.app.show .ships { animation: riseIn .3s linear .1s both; }
+.app.show .ships { animation: zoomIn .3s ease .1s both; }
 .send { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; min-width: 0; padding: 14px; border: 0; border-radius: 22px; background: #fff; color: #111; font: inherit; text-align: left; cursor: pointer; }
 .send strong { font-size: 16px; line-height: 1.25; }
 .send span { font-size: 13px; color: #6b6e66; }
@@ -45,5 +45,5 @@
 .promo strong { font-size: 18px; line-height: 1.2; }
 .promo button { border: 0; border-radius: 18px; padding: 8px 14px; background: #111; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .promo img { position: absolute; right: -8px; bottom: -14px; width: 172px; pointer-events: none; }
-.app.show .promo { animation: riseIn .3s linear .14s both; }
+.app.show .promo { animation: zoomIn .3s ease .14s both; }
 #ship1.is-done .flag { animation: none; }

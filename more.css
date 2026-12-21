@@ -4,7 +4,7 @@
 .more button svg { box-sizing: content-box; width: 22px; height: 22px; padding: 12px; border-radius: 50%; background: #111; color: #c6ee22; }
 .more button:first-child svg { background: #c6ee22; color: #111; }
 .more button:active svg { transform: scale(.92); }
-.app.show .more { animation: riseIn .3s linear .18s both; }
+.app.show .more { animation: zoomIn .3s ease .18s both; }
 /* sits right under the hero banner */
 .feed .more { margin: 12px 0 0; }
 .app.show .more { animation-delay: .08s; }

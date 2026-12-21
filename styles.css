@@ -74,3 +74,6 @@ h1 em { font-style: normal; color: #c6ee22; }
 .app.show .tabs { animation: riseIn .3s linear .12s both; }
 @keyframes dropIn { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
 @keyframes riseIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* pop-in entrance shared by every page */
+@keyframes zoomIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }

@@ -13,7 +13,6 @@
 .bhead .go.busy { width: 44px; margin: 0; }
 .go svg { width: 34px; height: 34px; animation: tyre .45s linear infinite; }
 @keyframes tyre { to { transform: rotate(360deg); } }
-@keyframes zoomIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
 .add { position: relative; display: block; width: 100%; padding: 22px 70px 22px 20px; border: 0; border-radius: 24px; background: #1d1e1c; color: #fff; font: inherit; text-align: left; cursor: pointer; animation: zoomIn .4s cubic-bezier(.2, 1.4, .4, 1) both; }
 .add b { display: block; font-size: 20px; }
 .add small { color: #b9bcb2; }
