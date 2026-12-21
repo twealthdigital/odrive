@@ -7,10 +7,11 @@
 <title>ODrive</title>
 <link rel="stylesheet" href="styles.css?v=5">
 <link rel="stylesheet" href="banner.css?v=8">
-<link rel="stylesheet" href="ships.css?v=10">
+<link rel="stylesheet" href="ships.css?v=11">
 <link rel="stylesheet" href="more.css?v=5">
 <link rel="stylesheet" href="screens.css?v=12">
 <link rel="stylesheet" href="book.css?v=7">
+<link rel="stylesheet" href="profile.css?v=1">
 </head>
 <body>
 <div class="splash">
@@ -180,6 +181,16 @@
       <button type="button" class="tbook" data-name="Black Titan" data-kg="30000">Book this truck</button>
     </article>
   </section>
+  <section class="screen" id="meScreen" aria-label="Profile">
+    <h2 class="stitle">Profile</h2>
+    <article class="scard dark">
+      <div class="mehead"><img class="avatar" src="fortune.webp" alt=""><div><b id="meName">Fortune</b><small id="mePhone">Lagos, Nigeria</small></div></div>
+      <div class="stats"><div><b id="meAll">1</b><span>Shipments</span></div><div><b id="meDone">0</b><span>Delivered</span></div><div><b id="meReturns">0</b><span>Returns</span></div></div>
+    </article>
+    <button type="button" class="sact" data-do="edit">Edit profile</button>
+    <article class="scard merows"><button type="button" data-do="ships">My shipments</button><button type="button" data-do="quotes">My quotes</button><button type="button" data-do="returns">My returns</button></article>
+    <article class="scard merows"><button type="button" data-do="address">Saved addresses</button><button type="button" data-do="help">Help and support</button><button type="button" data-do="out">Log out</button></article>
+  </section>
   <section class="bscreen" id="bookScreen" aria-label="Send a package">
     <header class="bhead"><button type="button" id="bBack" aria-label="Back">&larr;</button><h2>Send a package</h2><button type="button" class="go" id="bCont" hidden>Continue</button></header>
     <div id="bStops">
@@ -207,5 +218,6 @@
 <script src="screens.js?v=8"></script>
 <script src="book.js?v=8"></script>
 <script src="sheet.js?v=2"></script>
+<script src="profile.js?v=1"></script>
 </body>
 </html>
