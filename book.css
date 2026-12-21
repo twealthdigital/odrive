@@ -1,27 +1,24 @@
 /* send a package: full screen */
 .bscreen { display: none; flex: 1; min-height: 0; overflow-y: auto; flex-direction: column; gap: 14px; padding: calc(max(env(safe-area-inset-top, 0px), 54px) + 10px) 18px 16px; color: #111; }
 .app[data-tab="send"] :is(.feed, .top) { display: none; }
-.app[data-tab="send"] .bscreen { display: flex; }
-/* same entrance as the other pages: header drops in, everything else rises in */
-.app[data-tab="send"] .bhead { animation: dropIn .3s linear both; }
-.app[data-tab="send"] .bscreen > :not(.bhead) { animation: riseIn .3s linear both; }
+.app[data-tab="send"] .bscreen { display: flex; animation: riseIn .3s linear both; }
 .bscreen > * { flex: none; }
 .bscreen [hidden] { display: none !important; }
 .bhead { display: flex; align-items: center; gap: 10px; min-height: 46px; }
 .bhead h2 { flex: 1; margin: 0; font-size: 20px; }
 #bBack { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: #fff; color: #111; font-size: 20px; cursor: pointer; }
 .go { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; margin-top: 16px; padding: 0; overflow: hidden; white-space: nowrap; border: 0; border-radius: 30px; background: #c6ee22; color: #111; font: inherit; font-weight: 800; cursor: pointer; transition: width .25s ease; }
-.bhead .go { width: 104px; height: 44px; margin: 0; flex: none; animation: riseIn .3s linear both; }
+.bhead .go { width: 104px; height: 44px; margin: 0; flex: none; animation: zoomIn .3s ease both; }
 .go.busy, .bhead .go.busy { width: 52px; margin-left: auto; margin-right: auto; pointer-events: none; }
 .bhead .go.busy { width: 44px; margin: 0; }
 .go svg { width: 34px; height: 34px; animation: tyre .45s linear infinite; }
 @keyframes tyre { to { transform: rotate(360deg); } }
 @keyframes zoomIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
-.add { position: relative; display: block; width: 100%; padding: 22px 70px 22px 20px; border: 0; border-radius: 24px; background: #1d1e1c; color: #fff; font: inherit; text-align: left; cursor: pointer; animation: riseIn .3s linear both; }
+.add { position: relative; display: block; width: 100%; padding: 22px 70px 22px 20px; border: 0; border-radius: 24px; background: #1d1e1c; color: #fff; font: inherit; text-align: left; cursor: pointer; animation: zoomIn .4s cubic-bezier(.2, 1.4, .4, 1) both; }
 .add b { display: block; font-size: 20px; }
 .add small { color: #b9bcb2; }
 .add i { position: absolute; right: 18px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; border-radius: 50%; background: #c6ee22; color: #111; display: grid; place-items: center; font-style: normal; font-size: 24px; }
-.stop { position: relative; padding: 16px 56px 16px 46px; border-radius: 22px; background: #f0f0ed; animation: riseIn .3s linear both; }
+.stop { position: relative; padding: 16px 56px 16px 46px; border-radius: 22px; background: #f0f0ed; animation: zoomIn .3s ease both; }
 .stop::before { content: ""; position: absolute; left: 17px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: #111; }
 .stop[data-k="drop"]::before { background: #c6ee22; border: 2px solid #111; box-sizing: border-box; }
 .stop small { color: #6b6e66; }
@@ -29,7 +26,7 @@
 .stop p { margin: 4px 0 0; font-size: 13px; color: #6b6e66; overflow-wrap: anywhere; }
 .pen { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; cursor: pointer; }
 .pen svg { width: 18px; height: 18px; }
-.bcard { margin: 0; padding: 18px; border-radius: 26px; background: #fff; }
+.bcard { margin: 0; padding: 18px; border-radius: 26px; background: #fff; animation: zoomIn .25s ease both; }
 .bcard h3 { margin: 6px 0; font-size: 17px; }
 .bcard > label { display: block; margin-top: 12px; color: #6b6e66; font-size: 12.5px; }
 .bcard input:not([type=radio]) { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 14px; border: 2px solid transparent; border-radius: 14px; background: #f0f0ed; color: #111; font: inherit; font-size: 16px; outline: 0; }
@@ -47,7 +44,7 @@
 .add:disabled i { background: #c9cbc4; color: #fff; }
 
 /* guide: the whole list of steps, current one highlighted */
-.guide { margin: 56px 6px 0; }
+.guide { margin: 56px 6px 0; animation: zoomIn .3s ease both; }
 .guide h4 { margin: 0 0 14px; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; color: #6b6e66; }
 .guide ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .guide li { display: flex; align-items: flex-start; gap: 12px; opacity: .6; transition: opacity .25s linear; }
