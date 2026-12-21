@@ -1,14 +1,13 @@
 // Shipment cards under the banner
 (function () {
   var feed = document.querySelector('.feed'), banner = document.getElementById('banner');
-  var first = document.getElementById('ship1'), second = document.getElementById('ship2');
+  var first = document.getElementById('ship1');
   first.querySelector('button').addEventListener('click', function () {
     if (document.getElementById('mapView').hidden) banner.click();
     feed.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  second.querySelector('button').addEventListener('click', function () {
-    var out = second.querySelector('output');
-    out.textContent = out.textContent ? '' : 'Packed, not on the road yet';
+  document.getElementById('send').addEventListener('click', function () {
+    this.querySelector('span').textContent = 'Booking opens soon';
   });
   // keep the first card in step with the truck on the banner
   setInterval(function () {
