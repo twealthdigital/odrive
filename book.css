@@ -1,31 +1,42 @@
-/* send a package: the booking steps */
-.bscreen { display: none; flex: 1; min-height: 0; overflow-y: auto; flex-direction: column; gap: 12px; padding: 4px 18px 16px; }
-.app[data-tab="send"] .feed { display: none; }
-.app[data-tab="send"] .bscreen { display: flex; }
+/* send a package: full screen */
+.bscreen { display: none; flex: 1; min-height: 0; overflow-y: auto; flex-direction: column; gap: 14px; padding: 8px 18px calc(env(safe-area-inset-bottom, 0px) + 20px); color: #111; }
+.app[data-tab="send"] :is(.feed, .top, .tabs) { display: none; }
+.app[data-tab="send"] .bscreen { display: flex; animation: riseIn .3s linear both; }
 .bscreen > * { flex: none; }
-.bstep { margin: -6px 2px 0; color: #6b6e66; font-size: 13px; }
-.bscreen form { display: flex; flex-direction: column; gap: 12px; }
-.bcard { margin: 0; min-width: 0; padding: 16px; border: 0; border-radius: 24px; background: #fff; color: #111; }
-.bcard[hidden], .bnav button[hidden] { display: none; }
-.bcard legend { float: left; width: 100%; margin-bottom: 12px; padding: 0; font-size: 16px; font-weight: 700; }
-.bcard legend + * { clear: both; }
-.bcard > label { display: block; margin-top: 10px; color: #6b6e66; font-size: 12.5px; }
-.bcard input:not([type=radio]) { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 13px 14px; border: 2px solid transparent; border-radius: 14px; background: #f0f0ed; color: #111; font: inherit; font-size: 16px; outline: 0; }
+.bscreen [hidden] { display: none !important; }
+.bhead { display: flex; align-items: center; gap: 10px; min-height: 46px; }
+.bhead h2 { flex: 1; margin: 0; font-size: 20px; }
+#bBack { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: #fff; color: #111; font-size: 20px; cursor: pointer; }
+.go { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; margin-top: 16px; padding: 0; overflow: hidden; white-space: nowrap; border: 0; border-radius: 30px; background: #c6ee22; color: #111; font: inherit; font-weight: 800; cursor: pointer; transition: width .25s ease; }
+.bhead .go { width: 104px; height: 44px; margin: 0; flex: none; animation: zoomIn .3s ease both; }
+.go.busy, .bhead .go.busy { width: 52px; margin-left: auto; margin-right: auto; pointer-events: none; }
+.bhead .go.busy { width: 44px; margin: 0; }
+.go svg { width: 34px; height: 34px; animation: tyre .45s linear infinite; }
+@keyframes tyre { to { transform: rotate(360deg); } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+.add { position: relative; display: block; width: 100%; padding: 22px 70px 22px 20px; border: 0; border-radius: 24px; background: #1d1e1c; color: #fff; font: inherit; text-align: left; cursor: pointer; animation: zoomIn .4s cubic-bezier(.2, 1.4, .4, 1) both; }
+.add b { display: block; font-size: 20px; }
+.add small { color: #b9bcb2; }
+.add i { position: absolute; right: 18px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; border-radius: 50%; background: #c6ee22; color: #111; display: grid; place-items: center; font-style: normal; font-size: 24px; }
+.box:has(.stop:not([hidden])) { padding: 12px; border-radius: 30px; background: #fff; }
+.stop { position: relative; padding: 16px 56px 16px 46px; border-radius: 22px; background: #f0f0ed; animation: zoomIn .3s ease both; }
+.stop::before { content: ""; position: absolute; left: 17px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: #111; }
+.stop[data-k="drop"]::before { background: #c6ee22; border: 2px solid #111; box-sizing: border-box; }
+.stop small { color: #6b6e66; }
+.stop b { display: block; overflow-wrap: anywhere; }
+.stop p { margin: 4px 0 0; font-size: 13px; color: #6b6e66; overflow-wrap: anywhere; }
+.pen { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; cursor: pointer; }
+.pen svg { width: 18px; height: 18px; }
+.link { display: block; height: 28px; margin-left: 22px; border-left: 2px dashed #111; }
+.box > .add { margin-top: 12px; }
+.bcard { margin: 0; padding: 18px; border-radius: 26px; background: #fff; animation: zoomIn .25s ease both; }
+.bcard h3 { margin: 6px 0; font-size: 17px; }
+.bcard > label { display: block; margin-top: 12px; color: #6b6e66; font-size: 12.5px; }
+.bcard input:not([type=radio]) { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 14px; border: 2px solid transparent; border-radius: 14px; background: #f0f0ed; color: #111; font: inherit; font-size: 16px; outline: 0; }
 .bcard input:focus { border-color: #111; }
-.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .pick input { position: absolute; opacity: 0; }
 .pick span { display: block; padding: 10px 14px; border-radius: 999px; background: #f0f0ed; font-size: 14px; font-weight: 700; cursor: pointer; }
 .pick input:checked + span { background: #c6ee22; }
 .pick input:focus-visible + span { outline: 2px solid #111; }
-.sum { margin: 0; clear: both; }
-.sum dt { color: #8a8d86; font-size: 12.5px; }
-.sum dd { margin: 2px 0 10px; font-weight: 700; overflow-wrap: anywhere; }
-.bnav { display: flex; gap: 10px; }
-.bnav button, .done button { flex: 1; padding: 15px; border: 0; border-radius: 999px; background: #111; color: #c6ee22; font: inherit; font-weight: 700; cursor: pointer; }
-.bnav #bBack { flex: 0 0 96px; background: #fff; color: #111; }
-.done button { width: 100%; }
-.app[data-tab="send"] .bscreen > *, .app[data-tab="send"] #bForm > * { animation: riseIn .3s linear both; }
-.app[data-tab="send"] .bscreen > .stitle { animation-name: dropIn; }
-.app[data-tab="send"] #bForm > :nth-of-type(2) { animation-delay: .08s; }
-.app[data-tab="send"] .bnav { animation-delay: .14s; }
-.bscreen form[hidden], .bstep[hidden], .done[hidden] { display: none; }
+.done { text-align: center; }

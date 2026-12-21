@@ -1,41 +1,77 @@
-// Send a package: pickup and drop-off, package, review
+// Send a package: pickup, drop-off, summary, package, success
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var form = $('bForm'), sets = [].slice.call(form.querySelectorAll('fieldset'));
-  var steps = [[0, 1], [2, 3], [4]], names = ['Addresses', 'Package', 'Review'], n = 0;
+  var screen = $('bookScreen'), form = $('bForm'), pack = $('bPack'), data = {}, editing, busy = false;
+  var tabs = document.querySelectorAll('.tabs button');
+  var all = function (s) { return [].slice.call(screen.querySelectorAll(s)); };
 
-  function show() {
-    sets.forEach(function (s, i) { s.hidden = steps[n].indexOf(i) < 0; });
-    $('bStep').textContent = 'Step ' + (n + 1) + ' of 3: ' + names[n];
-    $('bBack').hidden = n === 0;
-    $('bNext').textContent = n === 2 ? 'Confirm booking' : 'Continue';
-    $('bookScreen').scrollTop = 0;
-  }
-  function review() {
-    var d = new FormData(form), list = $('bSum');
-    list.textContent = '';
-    [['Pickup', d.get('from') + ' (' + d.get('sname') + ', ' + d.get('sphone') + ')'],
-     ['Drop-off', d.get('to') + ' (' + d.get('rname') + ', ' + d.get('rphone') + ')'],
-     ['Package', d.get('kind') + ', ' + d.get('weight') + ' kg'],
-     ['Speed', d.get('speed')],
-     ['Note', d.get('note') || 'None']].forEach(function (row) {
-      var t = document.createElement('dt'), v = document.createElement('dd');
-      t.textContent = row[0]; v.textContent = row[1]; list.append(t, v);
+  function view(el) {
+    [$('bStops'), form, pack, $('bDone')].forEach(function (v) { v.hidden = v !== el; });
+    var both = data.pickup && data.drop;
+    $('bCont').hidden = !(el === $('bStops') && both);
+    all('.add').forEach(function (b) {
+      var k = b.dataset.k;
+      b.hidden = !!data[k] || (k === 'drop' && !data.pickup);
     });
+    all('.stop').forEach(function (c) {
+      var d = data[c.dataset.k];
+      c.hidden = !d;
+      if (d) { c.querySelector('b').textContent = d.addr; c.querySelector('p').textContent = d.name + ', ' + d.phone; }
+    });
+    screen.querySelector('.link').hidden = !both;
+    screen.scrollTop = 0;
   }
-  // only the fields on the current step are checked
-  form.noValidate = true;
+  // the button shrinks to a spinning tyre, then moves on
+  function load(btn, next) {
+    var text = btn.textContent;
+    busy = true; btn.classList.add('busy'); btn.setAttribute('aria-label', 'Loading');
+    btn.innerHTML = '<svg viewBox="-95 -95 190 190" aria-hidden="true"><circle r="88" fill="#111"/><use href="#rimArt"/></svg>';
+    setTimeout(function () {
+      busy = false; btn.classList.remove('busy'); btn.removeAttribute('aria-label'); btn.textContent = text; next();
+    }, 900);
+  }
+  function open(k) {
+    var pick = k === 'pickup', f = form.elements;
+    editing = k; form.reset();
+    $('bTitle').textContent = pick ? 'Pickup details' : 'Drop-off details';
+    $('bSave').textContent = pick ? 'Confirm pickup' : 'Confirm drop-off';
+    f.addr.placeholder = pick ? 'e.g. 12 Allen Avenue, Ikeja, Lagos' : 'e.g. 5 Awolowo Avenue, Bodija, Ibadan';
+    f.namedItem('name').placeholder = pick ? 'Sender, e.g. Fortune Adeyemi' : 'Receiver, e.g. Bola Ogunleye';
+    if (data[k]) ['addr', 'name', 'phone'].forEach(function (n) { f.namedItem(n).value = data[k][n]; });
+    view(form);
+  }
+  function valid(el) {
+    all('#' + el.id + ' input[type=text], #' + el.id + ' input:not([type])').forEach(function (i) { i.value = i.value.trim(); });
+    return el.reportValidity();
+  }
+  all('.add, .pen').forEach(function (b) {
+    b.addEventListener('click', function () { if (!busy) open(b.closest('[data-k]').dataset.k); });
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var bad = steps[n].map(function (i) { return sets[i].querySelector('input:invalid'); }).filter(Boolean)[0];
-    if (bad) { bad.reportValidity(); return; }
-    if (n < 2) { n++; if (n === 2) review(); show(); return; }
-    $('bRef').textContent = 'OD-' + Math.floor(100000 + Math.random() * 900000);
-    form.hidden = $('bStep').hidden = true; $('bDone').hidden = false;
+    if (busy || !valid(form)) return;
+    var d = new FormData(form);
+    load($('bSave'), function () {
+      data[editing] = { addr: d.get('addr'), name: d.get('name'), phone: d.get('phone') };
+      view($('bStops'));
+    });
   });
-  $('bBack').addEventListener('click', function () { n--; show(); });
-  $('bNew').addEventListener('click', function () {
-    form.reset(); n = 0; form.hidden = $('bStep').hidden = false; $('bDone').hidden = true; show();
+  $('bCont').addEventListener('click', function () { if (!busy) load(this, function () { view(pack); }); });
+  pack.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy || !valid(pack)) return;
+    load($('bSend'), function () {
+      $('bRef').textContent = 'OD-' + Math.floor(100000 + Math.random() * 900000);
+      view($('bDone'));
+    });
   });
-  show();
+  function reset() { data = {}; pack.reset(); view($('bStops')); }
+  $('bBack').addEventListener('click', function () {
+    if (busy) return;
+    if (!$('bDone').hidden) { reset(); tabs[0].click(); }
+    else if ($('bStops').hidden) view($('bStops'));
+    else tabs[0].click();
+  });
+  $('bView').addEventListener('click', function () { reset(); tabs[1].click(); });
+  view($('bStops'));
 })();
