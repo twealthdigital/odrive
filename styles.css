@@ -8,14 +8,14 @@ body.onboard .splash { visibility: hidden; }
 .home { position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; width: min(100%, 460px); display: flex; flex-direction: column; opacity: 0; pointer-events: none; overflow: hidden;
   background: radial-gradient(90% 42% at 28% 16%, rgba(255,150,40,.5), transparent 70%), linear-gradient(180deg, #2b2431 0%, #130f14 46%, #000 78%); }
 .home.show { opacity: 1; pointer-events: auto; }
-.replay { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 16px; z-index: 5; background: rgba(0,0,0,.45); color: #c6ee22; border: 1px solid #3a4415; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.replay { position: absolute; top: calc(max(env(safe-area-inset-top, 0px), 54px) + 14px); right: 16px; z-index: 5; background: rgba(0,0,0,.45); color: #c6ee22; border: 1px solid #3a4415; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
 
-.stage { padding-top: calc(env(safe-area-inset-top, 0px) + 44px); flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
-.truck { position: relative; left: 5%; width: 108%; max-width: none; height: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 28px 26px rgba(0,0,0,.65)); transform: translateX(-130vw) skewX(-18deg); }
+.stage { padding-top: calc(max(env(safe-area-inset-top, 0px), 54px) + 40px); flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
+.truck { position: relative; left: 5%; width: 108%; max-width: none; height: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 28px 26px rgba(0,0,0,.65)); transform: translateX(130vw) skewX(18deg); }
 .home.show .truck { animation: truckIn .3s linear both; }
 .home.go .truck { animation: truckOut .55s cubic-bezier(.7,0,1,1) both; }
-@keyframes truckIn { 0% { transform: translateX(-130vw) skewX(-18deg); } 78% { transform: translateX(0) skewX(-18deg); } 88% { transform: translateX(-10px) skewX(6deg); } 100% { transform: none; } }
-@keyframes truckOut { 0% { transform: none; } 100% { transform: translateX(130vw) skewX(-20deg); } }
+@keyframes truckIn { 0% { transform: translateX(130vw) skewX(18deg); } 78% { transform: translateX(0) skewX(18deg); } 88% { transform: translateX(10px) skewX(-6deg); } 100% { transform: none; } }
+@keyframes truckOut { 0% { transform: none; } 100% { transform: translateX(-130vw) skewX(20deg); } }
 
 .copy, .slide { opacity: 0; transform: translateY(18px); transition: opacity .4s linear, transform .4s linear; }
 .home.show .copy { opacity: 1; transform: none; transition-delay: .3s; }
