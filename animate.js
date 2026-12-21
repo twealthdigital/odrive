@@ -86,8 +86,8 @@ function play(parts, svg, onDone) {
     parts.streaks.setAttribute('opacity', Math.min(1, (t > wheelStart ? 0.25 : 0) + eq * 1.2).toFixed(3))
     parts.streaks.setAttribute('transform', `translate(${wheelX + recoil - 60 * eq} 0) scale(${1 + eq * 2.2} 1)`)
 
-    if (t > end - 350 && !done) { done = true; onDone() }
-    if (t < end) raf = requestAnimationFrame(frame)
+    if (t >= end && !done) { done = true; onDone() }
+    if (!done) raf = requestAnimationFrame(frame)
   }
   raf = requestAnimationFrame(frame)
   return () => cancelAnimationFrame(raf)

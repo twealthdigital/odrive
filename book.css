@@ -42,3 +42,15 @@
 .add:disabled { background: #dcddd8; color: #7c7f78; cursor: default; }
 .add:disabled small { color: #8a8d86; }
 .add:disabled i { background: #c9cbc4; color: #fff; }
+
+/* guide text under the stops */
+.guide { margin: 8px 6px 0; padding: 14px 16px 14px 18px; border-left: 3px solid #c6ee22; border-radius: 4px 16px 16px 4px; background: rgba(255,255,255,.7); color: #4b4e47; font-size: 14.5px; line-height: 1.5; animation: zoomIn .3s ease both; }
+.guide b { display: block; margin-bottom: 2px; color: #111; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; }
+.guide em { font-style: normal; font-weight: 800; color: #111; }
+.guide i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin: 0 1px; border-radius: 50%; background: #c6ee22; color: #111; font-style: normal; font-weight: 800; font-size: 14px; line-height: 1; vertical-align: -3px; }
+.guide[hidden] { display: none; }
+
+/* truck booking button: shrinks to a spinning tyre like the other buttons */
+.tbook { display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; transition: width .25s ease, background .25s ease; }
+.tbook.busy { width: 48px; margin-left: auto; margin-right: auto; background: #c6ee22; pointer-events: none; }
+.tbook svg { width: 34px; height: 34px; animation: tyre .45s linear infinite; }

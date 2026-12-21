@@ -19,7 +19,18 @@
       c.hidden = !d;
       if (d) { c.querySelector('b').textContent = d.addr; c.querySelector('p').textContent = d.name + ', ' + d.phone; }
     });
+    guide(el);
     screen.scrollTop = 0;
+  }
+  // tells people what to do next, in the empty space under the cards
+  function guide(el) {
+    var g = $('bGuide'), what = truck ? 'your load' : 'your package';
+    g.hidden = el !== $('bStops');
+    g.innerHTML = !data.pickup
+      ? '<b>Step 1 of 3</b>Tap <i>+</i> on <em>Pickup</em> and tell us where to collect ' + what + '. Then add where it is going.'
+      : !data.drop
+        ? '<b>Step 2 of 3</b>Pickup saved. Now tap <i>+</i> on <em>Drop-off</em> to say where ' + what + ' should be delivered.'
+        : '<b>Step 3 of 3</b>Both stops are set. Tap <em>Continue</em> at the top right to ' + (truck ? 'tell us what you are moving.' : 'pick the parcel details.') + ' Tap the pencil on a stop to change it.';
   }
   // same steps for a parcel or a whole truck; a truck skips the parcel choices
   function setTruck(t) {
@@ -30,12 +41,13 @@
     pack.querySelectorAll('h3')[1].hidden = !!t;
     if (t) pack.elements.weight.max = t.kg; else pack.elements.weight.removeAttribute('max');
     $('bSend').textContent = t ? 'Book truck' : 'Send package';
+    guide($('bStops'));
   }
   tabs[2].addEventListener('click', function () { if (truck) reset(); });
   [].forEach.call(document.querySelectorAll('.tbook'), function (b) {
     b.addEventListener('click', function () {
       if (busy) return;
-      reset(); tabs[2].click(); setTruck({ name: b.dataset.name, kg: +b.dataset.kg });
+      load(b, function () { reset(); tabs[2].click(); setTruck({ name: b.dataset.name, kg: +b.dataset.kg }); });
     });
   });
   document.getElementById('book').addEventListener('click', function () { tabs[3].click(); });
