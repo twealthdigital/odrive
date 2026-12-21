@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="banner.css?v=6">
 <link rel="stylesheet" href="ships.css?v=6">
 <link rel="stylesheet" href="more.css?v=2">
+<link rel="stylesheet" href="screens.css?v=1">
 </head>
 <body>
 <div class="splash">
@@ -86,13 +87,13 @@
       <img class="avatar" src="fortune.webp" alt="Fortune">
       <div class="name"><strong>Fortune</strong><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.5 6-10a6 6 0 10-12 0c0 4.5 6 10 6 10z"/><circle cx="12" cy="11" r="2"/></svg>Lagos, Nigeria</span></div>
     </div>
-    <button class="round" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><i class="ping"></i></button>
+    <div class="hright"><button class="ico" id="hSearch" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button><button class="ico" id="hScan" aria-label="Scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V6a2 2 0 012-2h3M15 4h3a2 2 0 012 2v3M20 15v3a2 2 0 01-2 2h-3M9 20H6a2 2 0 01-2-2v-3"/><path d="M8 12h8"/></svg></button><button class="round" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><i class="ping"></i></button></div>
   </header>
-  <div class="searchrow">
+  <div class="feed">
+    <div class="searchrow">
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="search" placeholder="search...." aria-label="Search"></label>
     <button class="scan" aria-label="Scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V6a2 2 0 012-2h3M15 4h3a2 2 0 012 2v3M20 15v3a2 2 0 01-2 2h-3M9 20H6a2 2 0 01-2-2v-3"/><path d="M8 12h8"/></svg></button>
   </div>
-  <div class="feed">
     <div class="banner" id="banner" role="button" tabindex="0" aria-label="Track your package on the live map">
       <div id="lineView">
         <h2>Your package is on its way</h2>
@@ -107,7 +108,6 @@
       <div id="doneView" hidden>
         <div class="doneTop"><span class="ok"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></span>
           <div><h2>Package delivered</h2><small>Arrived in Ibadan · <span id="doneAt">now</span></small></div></div>
-        <div class="doneRow"><img class="avatar" src="tunde.webp" alt="Tunde Bello"><div><b>Tunde Bello</b><small>Handed over your package</small></div><button type="button" id="replay">Track again</button></div>
       </div>
       <div id="mapView" hidden>
         <svg id="map" viewBox="0 200 300 400" aria-label="Truck route map">
@@ -151,6 +151,36 @@
     <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg><span>Pickup</span></button>
     <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Returns</span></button>
   </section>  </div>
+  <section class="screen" id="shipScreen" aria-label="Shipment details">
+    <h2 class="stitle">Shipment details</h2>
+    <article class="scard dark">
+      <div class="rowtop"><div><small>CTN</small><b>98258746952515</b></div><span class="chip" id="sChip">In transit</span></div>
+      <div class="route"><div><small>From</small><b>Lagos</b><em>Ikeja</em></div><span class="arrow">&rarr;</span><div><small>To</small><b>Ibadan</b><em>Bodija</em></div></div>
+      <div class="eta2"><div><small>Arrival</small><b>Today, 4:07 PM</b></div><div><small>Time left</small><b id="sLeft">2h 20m</b></div></div>
+    </article>
+    <article class="scard">
+      <h3>Delivery progress</h3>
+      <ol class="tl" id="sTl">
+        <li class="d"><b>Picked up</b><small>Lagos · 8:15 AM</small></li>
+        <li class="d"><b>Left the Lagos hub</b><small>9:40 AM</small></li>
+        <li class="c"><b>Reached Sagamu</b><small>12:05 PM</small></li>
+        <li><b>Out for delivery</b><small>Ibadan · 3:20 PM</small></li>
+        <li><b>Delivered</b><small>Est. 4:07 PM</small></li>
+      </ol>
+    </article>
+    <article class="scard">
+      <h3>Delivery details</h3>
+      <div class="drv"><img class="avatar" src="tunde.webp" alt="Tunde Bello"><div><b>Tunde Bello</b><small>Your driver</small></div></div>
+      <dl class="kv">
+        <div><dt>Vehicle</dt><dd>ODrive truck</dd></div>
+        <div><dt>Package</dt><dd>1 box · 12 kg</dd></div>
+        <div><dt>Service</dt><dd>Standard</dd></div>
+        <div><dt>Receiver</dt><dd>Fortune</dd></div>
+        <div><dt>Payment</dt><dd>Paid · &#8358;8,500</dd></div>
+        <div><dt>Delivery code</dt><dd>4821</dd></div>
+      </dl>
+    </article>
+  </section>
   <nav class="tabs" aria-label="Main">
     <button class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg><span>Home</span></button>
     <button aria-label="Shipments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Shipments</span></button>
@@ -164,5 +194,6 @@
 <script src="banner.js?v=7"></script>
 <script src="ships.js?v=6"></script>
 <script src="more.js?v=2"></script>
+<script src="screens.js?v=1"></script>
 </body>
 </html>
