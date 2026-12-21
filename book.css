@@ -43,11 +43,19 @@
 .add:disabled small { color: #8a8d86; }
 .add:disabled i { background: #c9cbc4; color: #fff; }
 
-/* guide text under the stops */
-.guide { margin: 8px 6px 0; padding: 14px 16px 14px 18px; border-left: 3px solid #c6ee22; border-radius: 4px 16px 16px 4px; background: rgba(255,255,255,.7); color: #4b4e47; font-size: 14.5px; line-height: 1.5; animation: zoomIn .3s ease both; }
-.guide b { display: block; margin-bottom: 2px; color: #111; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; }
+/* guide: the whole list of steps, current one highlighted */
+.guide { margin: 56px 6px 0; animation: zoomIn .3s ease both; }
+.guide h4 { margin: 0 0 14px; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; color: #6b6e66; }
+.guide ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.guide li { display: flex; align-items: flex-start; gap: 12px; opacity: .6; transition: opacity .25s linear; }
+.guide li.cur, .guide li.done { opacity: 1; }
+.guide li span { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #dcddd8; color: #111; font-size: 13px; font-weight: 800; }
+.guide li.cur span { background: #111; color: #c6ee22; }
+.guide li.done span { background: #c6ee22; }
+.guide li p { margin: 3px 0 0; color: #4b4e47; font-size: 14.5px; line-height: 1.45; }
+.guide li.cur p { color: #111; font-weight: 600; }
 .guide em { font-style: normal; font-weight: 800; color: #111; }
-.guide i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin: 0 1px; border-radius: 50%; background: #c6ee22; color: #111; font-style: normal; font-weight: 800; font-size: 14px; line-height: 1; vertical-align: -3px; }
+.guide i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #c6ee22; color: #111; font-style: normal; font-weight: 800; font-size: 14px; line-height: 1; vertical-align: -3px; }
 .guide[hidden] { display: none; }
 
 /* truck booking button: shrinks to a spinning tyre like the other buttons */

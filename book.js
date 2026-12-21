@@ -25,12 +25,17 @@
   // tells people what to do next, in the empty space under the cards
   function guide(el) {
     var g = $('bGuide'), what = truck ? 'your load' : 'your package';
+    var steps = [
+      'Tap <i>+</i> on <em>Pickup</em> and say where we should collect ' + what + '.',
+      'Tap <i>+</i> on <em>Drop-off</em> and say where it is going.',
+      'Tap <em>Continue</em> at the top right and ' + (truck ? 'tell us what you are moving.' : 'choose the parcel details.'),
+      'Check everything, then tap <em>' + (truck ? 'Book truck' : 'Send package') + '</em>.'
+    ];
+    var cur = !data.pickup ? 0 : !data.drop ? 1 : 2;
     g.hidden = el !== $('bStops');
-    g.innerHTML = !data.pickup
-      ? '<b>Step 1 of 3</b>Tap <i>+</i> on <em>Pickup</em> and tell us where to collect ' + what + '. Then add where it is going.'
-      : !data.drop
-        ? '<b>Step 2 of 3</b>Pickup saved. Now tap <i>+</i> on <em>Drop-off</em> to say where ' + what + ' should be delivered.'
-        : '<b>Step 3 of 3</b>Both stops are set. Tap <em>Continue</em> at the top right to ' + (truck ? 'tell us what you are moving.' : 'pick the parcel details.') + ' Tap the pencil on a stop to change it.';
+    g.innerHTML = '<h4>How it works</h4><ol>' + steps.map(function (t, k) {
+      return '<li class="' + (k < cur ? 'done' : k === cur ? 'cur' : '') + '"><span>' + (k < cur ? '&#10003;' : k + 1) + '</span><p>' + t + '</p></li>';
+    }).join('') + '</ol>';
   }
   // same steps for a parcel or a whole truck; a truck skips the parcel choices
   function setTruck(t) {
