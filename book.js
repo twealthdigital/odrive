@@ -11,14 +11,14 @@
     $('bCont').hidden = !(el === $('bStops') && both);
     all('.add').forEach(function (b) {
       var k = b.dataset.k;
-      b.hidden = !!data[k] || (k === 'drop' && !data.pickup);
+      b.hidden = !!data[k];
+      b.disabled = k === 'drop' && !data.pickup;
     });
     all('.stop').forEach(function (c) {
       var d = data[c.dataset.k];
       c.hidden = !d;
       if (d) { c.querySelector('b').textContent = d.addr; c.querySelector('p').textContent = d.name + ', ' + d.phone; }
     });
-    screen.querySelector('.link').hidden = !both;
     screen.scrollTop = 0;
   }
   // the button shrinks to a spinning tyre, then moves on

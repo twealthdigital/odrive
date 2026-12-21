@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="ships.css?v=6">
 <link rel="stylesheet" href="more.css?v=4">
 <link rel="stylesheet" href="screens.css?v=9">
-<link rel="stylesheet" href="book.css?v=2">
+<link rel="stylesheet" href="book.css?v=3">
 </head>
 <body>
 <div class="splash">
@@ -186,8 +186,8 @@
   <section class="bscreen" id="bookScreen" aria-label="Send a package">
     <header class="bhead"><button type="button" id="bBack" aria-label="Back">&larr;</button><h2>Send a package</h2><button type="button" class="go" id="bCont" hidden>Continue</button></header>
     <div id="bStops">
-      <button type="button" class="add" data-k="pickup" hidden><b>Pickup</b><small>Where should we collect it?</small><i>+</i></button>
-      <div class="box"><article class="stop" data-k="pickup" hidden><small>Pickup</small><b></b><p></p><button type="button" class="pen" aria-label="Edit pickup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></article><span class="link" hidden></span><article class="stop" data-k="drop" hidden><small>Drop-off</small><b></b><p></p><button type="button" class="pen" aria-label="Edit drop-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></article><button type="button" class="add" data-k="drop" hidden><b>Drop-off</b><small>Where is it going?</small><i>+</i></button></div>
+      
+      <div class="box"><button type="button" class="add" data-k="pickup" hidden><b>Pickup</b><small>Where should we collect it?</small><i>+</i></button><article class="stop" data-k="pickup" hidden><small>Pickup</small><b></b><p></p><button type="button" class="pen" aria-label="Edit pickup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></article><span class="link" aria-hidden="true"></span><article class="stop" data-k="drop" hidden><small>Drop-off</small><b></b><p></p><button type="button" class="pen" aria-label="Edit drop-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></article><button type="button" class="add" data-k="drop" hidden><b>Drop-off</b><small>Where is it going?</small><i>+</i></button></div>
     </div>
     <form id="bForm" class="bcard" hidden novalidate><h3 id="bTitle"></h3><label>Address<input name="addr" type="text" placeholder="" required ></label><label>Name<input name="name" type="text" placeholder="" required ></label><label>Phone number<input name="phone" type="tel" placeholder="e.g. 0803 123 4567" required inputmode="tel" pattern="[0-9+ ]{10,16}" title="Enter 10 digits or more"></label><button class="go" id="bSave"></button></form>
     <form id="bPack" class="bcard" hidden novalidate><h3>What are you sending?</h3><div class="pick"><label><input type="radio" name="kind" value="Parcel" checked><span>Parcel</span></label><label><input type="radio" name="kind" value="Documents"><span>Documents</span></label><label><input type="radio" name="kind" value="Fragile"><span>Fragile</span></label><label><input type="radio" name="kind" value="Bulk goods"><span>Bulk goods</span></label></div><label>Weight in kg<input name="weight" type="number" placeholder="e.g. 2.5" required min="0.1" step="0.1" inputmode="decimal"></label><label>Note for the driver (optional)<input name="note" placeholder="e.g. Call me at the gate"></label><h3>How fast?</h3><div class="pick"><label><input type="radio" name="speed" value="Standard" checked><span>Standard</span></label><label><input type="radio" name="speed" value="Express"><span>Express</span></label></div><button class="go" id="bSend">Send package</button></form>
@@ -207,6 +207,6 @@
 <script src="ships.js?v=7"></script>
 <script src="more.js?v=3"></script>
 <script src="screens.js?v=3"></script>
-<script src="book.js?v=2"></script>
+<script src="book.js?v=3"></script>
 </body>
 </html>
