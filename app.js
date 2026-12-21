@@ -5,6 +5,24 @@ window.addEventListener('load', function () {
   var parts = {};
   ['stage', 'streaks', 'textD', 'textR', 'wheel', 'ghost1', 'ghost2', 'spin', 'blur'].forEach(function (id) { parts[id] = $(id); });
 
+  // trucks take turns: one drives out to the left, the next drives in from the right
+  var trucks = [].slice.call(document.querySelectorAll('.truck'));
+  var dots = [].slice.call(document.querySelectorAll('.dots i'));
+  var cur = -1, timer = null;
+  function showTruck(i, delay) {
+    var t = trucks[i];
+    t.classList.remove('out'); t.style.setProperty('--d', delay); t.classList.add('in');
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    cur = i;
+  }
+  function leaveTruck(i) { trucks[i].classList.remove('in'); trucks[i].classList.add('out'); }
+  function nextTruck() { var n = (cur + 1) % trucks.length; leaveTruck(cur); showTruck(n, '.25s'); }
+  function stopCycle() { clearInterval(timer); }
+  function startCycle() { stopCycle(); showTruck(0, '0s'); timer = setInterval(nextTruck, 3600); }
+  trucks.forEach(function (t) {
+    t.addEventListener('animationend', function (e) { if (e.animationName === 'truckOut') t.classList.remove('out'); });
+  });
+
   // slide to start: the tyre is the handle and spins faster the further it goes
   var x = 0, v = 0, angle = 0, mode = 'idle', startPtr = 0, startX = 0, last = performance.now();
   var max = function () { return slide.clientWidth - handle.offsetWidth - 12; };
@@ -13,7 +31,7 @@ window.addEventListener('load', function () {
     var dt = Math.min(now - last, 50); last = now;
     var m = max(), dir = 1;
     if (mode === 'back') { x = Math.max(0, x - 1.8 * dt); dir = -1; if (x === 0) mode = 'idle'; }
-    else if (mode === 'finish') { v += 0.006 * dt; x = Math.min(m, x + v * dt); if (x >= m) { mode = 'done'; home.classList.add('go'); } }
+    else if (mode === 'finish') { v += 0.006 * dt; x = Math.min(m, x + v * dt); if (x >= m) { mode = 'done'; home.classList.add('go'); stopCycle(); if (cur > -1) leaveTruck(cur); } }
     var p = m > 0 ? x / m : 0;
     angle += ((0.05 + 1.7 * p * p) * dir + (mode === 'finish' ? v * 0.5 : 0)) * dt;
     tire.setAttribute('transform', 'rotate(' + angle + ')');
@@ -43,8 +61,11 @@ window.addEventListener('load', function () {
     home.classList.remove('show', 'go');
     document.body.classList.remove('onboard');
     x = 0; v = 0; mode = 'idle';
+    stopCycle(); cur = -1;
+    trucks.forEach(function (t) { t.classList.remove('in', 'out'); });
+    dots.forEach(function (d) { d.classList.remove('on'); });
     if (cancel) cancel();
-    cancel = play(parts, svg, function () { home.classList.add('show'); document.body.classList.add('onboard'); });
+    cancel = play(parts, svg, function () { home.classList.add('show'); document.body.classList.add('onboard'); startCycle(); });
   }
   $('replay').addEventListener('click', run);
   run();
