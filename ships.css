@@ -1,0 +1,16 @@
+.ships { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.ship { position: relative; min-width: 0; padding: 14px; border-radius: 22px; background: #fff; color: #111; }
+.ship h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.ship small { color: #8a8d86; font-size: 13px; }
+.ship .flag { position: absolute; top: 14px; right: 14px; width: 9px; height: 9px; border-radius: 50%; background: #c6ee22; }
+.ship p { display: flex; justify-content: space-between; margin: 12px 0 10px; font-size: 13px; font-weight: 600; }
+.ship em { color: #8a8d86; font-style: normal; }
+.steps { display: flex; justify-content: space-between; align-items: center; height: 9px; border-radius: 9px; background: #d9dad6; }
+.steps i { width: 9px; height: 9px; border-radius: 50%; background: #8a8d86; }
+.steps i.on { background: #111; }
+.foot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 16px; }
+.foot button { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #c6ee22; color: #111; display: grid; place-items: center; cursor: pointer; }
+.ship .art { width: 70px; height: 50px; min-width: 0; }
+.ship output { display: block; font-size: 12px; font-weight: 600; color: #55584f; }
+.ship output:not(:empty) { margin-top: 8px; }
+.app.show .ships { animation: riseIn .3s linear .1s both; }
