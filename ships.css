@@ -12,8 +12,15 @@
 .foot button { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #c6ee22; color: #111; display: grid; place-items: center; cursor: pointer; }
 .ship .art { width: 70px; height: 50px; min-width: 0; }
 .app.show .ships { animation: riseIn .3s linear .1s both; }
-.send { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; min-width: 0; padding: 14px; border: 0; border-radius: 22px; background: #c6ee22; color: #111; font: inherit; text-align: left; cursor: pointer; }
-.send svg { margin-bottom: auto; }
-.app .send svg { width: 56px; height: 56px; }
+.send { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; min-width: 0; padding: 14px; border: 0; border-radius: 22px; background: #fff; color: #111; font: inherit; text-align: left; cursor: pointer; }
 .send strong { font-size: 16px; line-height: 1.25; }
-.send span { font-size: 13px; color: #2b3406; }
+.send span { font-size: 13px; color: #6b6e66; }
+.send img { display: block; width: calc(100% + 12px); margin: auto -6px; }
+/* shipment card in ODrive green */
+#ship1 { background: #c6ee22; }
+#ship1 small, #ship1 em { color: #2b3406; }
+#ship1 .flag { background: #111; }
+#ship1 .steps { background: rgba(17,17,17,.18); }
+#ship1 .steps i { background: #6f8613; }
+#ship1 .steps i.on { background: #111; }
+#ship1 .foot button { background: #111; color: #c6ee22; }
