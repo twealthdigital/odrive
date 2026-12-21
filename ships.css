@@ -47,3 +47,15 @@
 .promo img { position: absolute; right: -8px; bottom: -14px; width: 172px; pointer-events: none; }
 .app.show .promo { animation: zoomIn .3s ease .14s both; }
 #ship1.is-done .flag { animation: none; }
+/* progress line filled up to where the delivery is */
+#ship1 .steps { background: linear-gradient(to right, #c6ee22 calc(var(--at, 0) * 100%), #44463f 0); }
+#ship1 .steps i.now { transform: scale(1.5); box-shadow: 0 0 0 3px rgba(198,238,34,.35); }
+.ship .stage { display: block; margin-top: 8px; font-size: 12px; color: #c6ee22; }
+/* quote and returns pop-up */
+.sheet { width: min(320px, 86vw); box-sizing: border-box; border: 0; border-radius: 22px; padding: 18px; background: #fff; color: #111; font-family: inherit; }
+.sheet::backdrop { background: rgba(0,0,0,.55); }
+.sheet h3 { margin: 0 0 6px; }
+.sheet label { display: block; margin-top: 10px; font-size: 12px; font-weight: 700; }
+.sheet input, .sheet select, .sheet button { box-sizing: border-box; width: 100%; margin-top: 4px; padding: 11px; border-radius: 12px; border: 1px solid #d9dad6; font: inherit; }
+.sheet button { margin-top: 10px; border: 0; background: #111; color: #c6ee22; font-weight: 700; cursor: pointer; }
+.sheet button.plain { background: #eee; color: #111; }

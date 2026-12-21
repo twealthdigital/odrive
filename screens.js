@@ -127,6 +127,7 @@
 
   // used by the booking flow
   window.ODShipments = {
+    all: function () { return shipments; },
     add: function (s) { shipments.unshift(s); renderList(); },
     open: openDetail,
     // newest shipment in full, scrolled down to its progress dots
