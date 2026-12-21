@@ -49,8 +49,8 @@
 #ship1.is-done .flag { animation: none; }
 /* progress line filled up to where the delivery is */
 #ship1 .steps { background: linear-gradient(to right, #c6ee22 calc(var(--at, 0) * 100%), #44463f 0); }
-#ship1 .steps i.now { transform: scale(1.5); box-shadow: 0 0 0 3px rgba(198,238,34,.35); }
-.ship .stage { display: block; margin-top: 8px; font-size: 12px; color: #c6ee22; }
+#ship1 .steps i.here { transform: scale(1.5); box-shadow: 0 0 0 3px rgba(198,238,34,.35); }
+.ship .stat { display: block; margin-top: 8px; font-size: 12px; color: #c6ee22; }
 /* quote and returns pop-up */
 .sheet { width: min(320px, 86vw); box-sizing: border-box; border: 0; border-radius: 22px; padding: 18px; background: #fff; color: #111; font-family: inherit; }
 .sheet::backdrop { background: rgba(0,0,0,.55); }
@@ -68,3 +68,10 @@
 .sact { flex: none; width: 100%; padding: 13px; border: 0; border-radius: 30px; background: #c6ee22; color: #111; font: inherit; font-weight: 700; cursor: pointer; }
 .sempty { text-align: center; opacity: .6; }
 .scard .sact { margin-top: 12px; }
+/* shorter cards, shipment details sitting at the bottom with a bigger ID */
+.ships .ship, .ships .send { box-sizing: border-box; height: 196px; }
+#ship1 { display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; }
+#ship1 h3 { font-size: 17px; }
+#ship1 small { margin-top: 4px; font-size: 15px; font-weight: 800; letter-spacing: -.2px; color: #fff; white-space: nowrap; }
+#ship1 output:empty { display: none; }
+#ship1 { padding: 14px 10px 16px 12px; }
